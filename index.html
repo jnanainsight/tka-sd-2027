@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan TKA SD 2027 — @jnanainsight (Target Nilai 100)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --jn-cream: #FEFAF3;
+      --jn-paper: #FAF5E8;
+      --jn-olive: #6D8634;
+      --jn-olive-dark: #546827;
+      --jn-terra: #ED7A4A;
+      --jn-terra-dark: #D56335;
+      --jn-gold: #D8A13B;
+      --jn-espresso: #4A2511;
+      --jn-espresso-deep: #3E200E;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--jn-cream);
+      color: var(--jn-espresso);
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(109, 134, 52, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 100% 10%, rgba(237, 122, 74, 0.09) 0%, transparent 38%);
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.01em;
+    }
+    .jn-header {
+      background: linear-gradient(135deg, #FEFAF3 0%, #FAF5E8 55%, #F6EFE0 100%);
+      border-bottom: 1px solid rgba(74, 37, 17, 0.10);
+      position: relative;
+      overflow: hidden;
+    }
+    .jn-card {
+      background-color: #ffffff;
+      border-color: rgba(74, 37, 17, 0.12) !important;
+      box-shadow: 0 4px 16px rgba(74, 37, 17, 0.05);
+    }
+    .tab-btn {
+      background-color: #ffffff;
+      color: var(--jn-espresso);
+      border: 1.5px solid rgba(74, 37, 17, 0.14);
+    }
+    .tab-btn:hover {
+      background-color: var(--jn-paper);
+      border-color: var(--jn-olive);
+    }
+    .tab-btn.active {
+      background-color: var(--jn-olive) !important;
+      color: #ffffff !important;
+      border-color: var(--jn-olive) !important;
+      box-shadow: 0 3px 10px rgba(109, 134, 52, 0.30);
+    }
+    .week-pill.active {
+      background-color: var(--jn-terra) !important;
+      color: #ffffff !important;
+      border-color: var(--jn-terra) !important;
+    }
+    /* Harmonize blue accents into @jnanainsight olive / terracotta palette */
+    .bg-blue-900 { background-color: var(--jn-olive) !important; }
+    .hover\:bg-blue-800:hover { background-color: var(--jn-olive-dark) !important; }
+    .bg-blue-700 { background-color: var(--jn-olive) !important; }
+    .bg-blue-50 { background-color: rgba(109, 134, 52, 0.09) !important; }
+    .text-blue-950, .text-blue-900 { color: var(--jn-espresso-deep) !important; }
+    .text-blue-800, .text-blue-700 { color: var(--jn-olive-dark) !important; }
+    .border-blue-200, .border-blue-100 { border-color: rgba(109, 134, 52, 0.28) !important; }
+    .bg-emerald-700 { background-color: var(--jn-olive) !important; }
+    .hover\:bg-emerald-800:hover { background-color: var(--jn-olive-dark) !important; }
+    .bg-slate-800 { background-color: var(--jn-espresso) !important; }
+    .hover\:bg-slate-700:hover { background-color: var(--jn-espresso-deep) !important; }
+    .bg-amber-600 { background-color: var(--jn-terra) !important; }
+    .hover\:bg-amber-700:hover { background-color: var(--jn-terra-dark) !important; }
+    .text-indigo-700, .text-indigo-800, .text-indigo-950 { color: #B84F27 !important; }
+    .bg-indigo-100 { background-color: rgba(237, 122, 74, 0.16) !important; }
+    .bg-indigo-50\/40 { background-color: rgba(237, 122, 74, 0.07) !important; }
+    .border-indigo-200 { border-color: rgba(237, 122, 74, 0.30) !important; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .print-full { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen" style="background-color:#FEFAF3;color:#4A2511;">
+
+  <!-- Gerbang Kode Akses @jnanainsight -->
+  <div id="accessGate" class="fixed inset-0 z-[100] flex items-center justify-center p-4 no-print" style="background: radial-gradient(circle at 20% 20%, rgba(109,134,52,0.16), transparent 45%), radial-gradient(circle at 80% 80%, rgba(237,122,74,0.18), transparent 45%), #FEFAF3;">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border overflow-hidden" style="border-color: rgba(74,37,17,0.12);">
+      <div class="px-6 pt-7 pb-5 text-center relative" style="background: linear-gradient(135deg, #FEFAF3 0%, #FAF5E8 100%);">
+        <div class="mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display font-bold text-2xl text-white shadow-md mb-3" style="background: linear-gradient(135deg, #6D8634, #ED7A4A);">JI</div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold mb-2" style="background-color: rgba(237,122,74,0.14); color:#B84F27;">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>Akses Khusus Pembeli · @jnanainsight</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold" style="color:#3E200E;">Persiapan TKA SD 2027</h1>
+        <p class="text-xs sm:text-sm mt-1" style="color: rgba(74,37,17,0.75);">Masukkan kode akses untuk membuka 16 modul belajar, kuis nilai otomatis &amp; lembar penilaian.</p>
+      </div>
+      <div class="w-full overflow-hidden leading-none" aria-hidden="true">
+        <svg viewBox="0 0 600 20" class="w-full h-4 block" preserveAspectRatio="none">
+          <path d="M0,10 C150,22 300,0 450,12 C520,18 570,6 600,10 L600,20 L0,20 Z" fill="#ED7A4A" opacity="0.88"></path>
+          <path d="M0,14 C180,2 360,20 600,10 L600,20 L0,20 Z" fill="#6D8634"></path>
+        </svg>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label for="gatePasswordInput" class="block text-xs font-bold mb-1.5" style="color:#4A2511;">Kode Akses</label>
+          <div class="relative">
+            <input id="gatePasswordInput" type="password" autocomplete="off" placeholder="Ketik kode akses..." class="w-full px-4 py-3 pr-11 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2" style="border-color: rgba(74,37,17,0.22); color:#3E200E;" />
+            <button type="button" onclick="toggleGatePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg hover:bg-amber-50" title="Lihat/Sembunyikan Kode">
+              <i id="gateEyeIcon" data-lucide="eye" class="w-4 h-4" style="color:#6D8634;"></i>
+            </button>
+          </div>
+          <p id="gateError" class="hidden text-xs font-semibold text-rose-600 mt-2">Kode akses belum tepat. Silakan periksa kembali (huruf kecil semua).</p>
+        </div>
+        <button type="button" onclick="unlockApp()" class="w-full py-3 rounded-xl font-bold text-sm text-white shadow-md transition hover:opacity-95" style="background-color:#6D8634;">
+          Buka Modul Sekarang
+        </button>
+        <p class="text-[11px] text-center leading-relaxed" style="color: rgba(74,37,17,0.62);">
+          Kode akses akan tersimpan otomatis di perangkat ini setelah berhasil masuk.<br />
+          <strong>follow @jnanainsight</strong>, karena ibu juga butuh insight.
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Header @jnanainsight -->
+  <header class="jn-header shadow-sm no-print">
+    <!-- Subtle botanical accent corners -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full opacity-15" style="background: radial-gradient(circle, #6D8634 0%, transparent 70%);"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -bottom-8 -left-8 w-40 h-40 rounded-full opacity-15" style="background: radial-gradient(circle, #ED7A4A 0%, transparent 70%);"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-2">
+          <!-- Brand Badge @jnanainsight -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-2 bg-white px-3 py-1 rounded-full shadow-sm border" style="border-color: rgba(216,161,59,0.55);">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center font-display font-bold text-xs text-white shadow-inner" style="background: linear-gradient(135deg, #6D8634, #ED7A4A);">JI</span>
+              <span class="text-xs font-extrabold tracking-tight" style="color:#4A2511;">@jnanainsight</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold" style="background-color: rgba(237,122,74,0.14); color:#B84F27;">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i>
+              <span>Pusmendik · Perkaban 047/H/AN/2025</span>
+            </div>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color:#3E200E;">
+            Persiapan TKA SD 2027 — <span style="color:#ED7A4A;">Target Nilai 100</span>
+          </h1>
+          <p class="text-sm font-medium" style="color: rgba(74, 37, 17, 0.78);">
+            Jadwal Sabtu Sore (16 Pertemuan · 15.30–17.00 WIB) · Modul Belajar &amp; Kuis Otomatis · Lembar Penilaian Orangtua
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 bg-white rounded-2xl px-4 py-3 border shadow-sm self-start md:self-center" style="border-color: rgba(74,37,17,0.14);">
+          <div class="text-right">
+            <div class="text-[11px] font-semibold uppercase tracking-wide" style="color: rgba(74,37,17,0.55);">Peserta</div>
+            <div id="headerStudentName" class="text-sm font-bold" style="color:#3E200E;">Belum Diisi</div>
+            <div id="headerStudentClass" class="text-xs font-semibold" style="color:#6D8634;">Kelas 6 SD</div>
+          </div>
+          <button type="button" onclick="openProfileModal()" class="p-2.5 rounded-xl text-white transition shadow-sm" style="background-color:#ED7A4A;" title="Ubah Profil Anak">
+            <i data-lucide="user-pen" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="lockApp()" class="p-2.5 rounded-xl border transition" style="border-color: rgba(74,37,17,0.18); color:#4A2511;" title="Kunci Halaman">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="mt-5 flex flex-wrap gap-2" aria-label="Menu Utama">
+        <button type="button" data-tab="jadwal" class="tab-btn active inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition">
+          <i data-lucide="calendar-days" class="w-4 h-4"></i><span>Jadwal & Ringkasan</span>
+        </button>
+        <button type="button" data-tab="modul" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i><span>Modul Belajar (16)</span>
+        </button>
+        <button type="button" data-tab="penilaian" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Lembar Penilaian</span>
+        </button>
+        <button type="button" data-tab="kunci" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition">
+          <i data-lucide="flame" class="w-4 h-4"></i><span>Materi Kunci 2027</span>
+        </button>
+        <button type="button" data-tab="panduan" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition">
+          <i data-lucide="heart-handshake" class="w-4 h-4"></i><span>Panduan Orangtua & Rekap</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Curved Olive & Terracotta Wave Ribbon (Signature @jnanainsight) -->
+    <div class="w-full overflow-hidden leading-none" aria-hidden="true">
+      <svg viewBox="0 0 1440 28" class="w-full h-5 sm:h-7 block" preserveAspectRatio="none">
+        <path d="M0,12 C280,28 520,0 820,16 C1120,30 1300,8 1440,14 L1440,28 L0,28 Z" fill="#ED7A4A" opacity="0.88"></path>
+        <path d="M0,18 C320,2 640,26 980,14 C1220,6 1350,22 1440,18 L1440,28 L0,28 Z" fill="#6D8634"></path>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 print-full">
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-700 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 no-print">
+      <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+      <span id="toastMsg">Tersimpan</span>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+      <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-slate-900">Profil Peserta Didik</h2>
+          <button type="button" onclick="closeProfileModal()" class="p-1.5 rounded-lg hover:bg-slate-100">
+            <i data-lucide="x" class="w-5 h-5 text-slate-500"></i>
+          </button>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="inputChildName">Nama Anak</label>
+            <input id="inputChildName" type="text" placeholder="Contoh: Arka Pratama" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="inputChildClass">Kelas / Sekolah</label>
+            <input id="inputChildClass" type="text" placeholder="Contoh: Kelas 6A" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="inputStudyTime">Jam Belajar Rutin (Sabtu Sore)</label>
+            <input id="inputStudyTime" type="text" value="15.30–17.00 WIB (90 menit)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end gap-2">
+          <button type="button" onclick="closeProfileModal()" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="button" onclick="saveProfile()" class="px-4 py-2 rounded-lg text-sm font-semibold bg-blue-900 text-white hover:bg-blue-800">Simpan Profil</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Reset Modal -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+      <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 border border-slate-200">
+        <h2 class="text-lg font-bold text-slate-900 mb-2">Hapus Semua Nilai?</h2>
+        <p class="text-sm text-slate-600 mb-5">Seluruh centang progres, skor penilaian, dan catatan orangtua yang tersimpan di browser ini akan dikembalikan ke awal.</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="button" onclick="confirmResetAll()" class="px-4 py-2 rounded-lg text-sm font-semibold bg-red-600 text-white hover:bg-red-700">Ya, Reset Data</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TAB 1: JADWAL & RINGKASAN ================= -->
+    <section id="tab-jadwal" class="tab-panel space-y-6">
+      <!-- KPI Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Target Resmi</span>
+            <span class="p-2 bg-amber-100 text-amber-700 rounded-lg"><i data-lucide="target" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-3 text-2xl font-extrabold text-slate-900">100 / 100</div>
+          <p class="text-xs text-slate-500 mt-1">Bahasa Indonesia & Matematika</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Progres Pertemuan</span>
+            <span class="p-2 bg-blue-100 text-blue-700 rounded-lg"><i data-lucide="check-square" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-3 text-2xl font-extrabold text-slate-900"><span id="kpiDone">0</span> / 16</div>
+          <div class="w-full bg-slate-100 h-2 rounded-full mt-2 overflow-hidden">
+            <div id="kpiProgressBar" class="bg-blue-700 h-2 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Rata-Rata B. Indonesia</span>
+            <span class="p-2 bg-emerald-100 text-emerald-700 rounded-lg"><i data-lucide="book-text" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-3 text-2xl font-extrabold text-emerald-700" id="kpiAvgBI">—</div>
+          <p class="text-xs text-slate-500 mt-1" id="kpiCatBI">Belum ada nilai tersimpan</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Rata-Rata Matematika</span>
+            <span class="p-2 bg-indigo-100 text-indigo-700 rounded-lg"><i data-lucide="calculator" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-3 text-2xl font-extrabold text-indigo-700" id="kpiAvgMat">—</div>
+          <p class="text-xs text-slate-500 mt-1" id="kpiCatMat">Belum ada nilai tersimpan</p>
+        </div>
+      </div>
+
+      <!-- Format Resmi & Grafik Perkembangan -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-3 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Grafik Perkembangan Nilai Menuju 100</h2>
+              <p class="text-xs text-slate-500">Otomatis terisi saat orangtua menyimpan nilai pada tab Lembar Penilaian</p>
+            </div>
+            <span class="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full">Garis Putus = Target 100</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="scoreChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-blue-700"></i>
+              Struktur Resmi Ujian TKA SD
+            </h2>
+            <div class="space-y-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-blue-50 border border-blue-100">
+                <div class="font-bold text-blue-950 text-xs uppercase">Hari 1 · Matematika & Numerasi</div>
+                <div class="text-slate-700 text-xs mt-0.5">Latihan 10 mnt · <strong>30 soal (75 mnt)</strong> · Survei Karakter 20 mnt</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                <div class="font-bold text-emerald-950 text-xs uppercase">Hari 2 · Bahasa Indonesia & Literasi</div>
+                <div class="text-slate-700 text-xs mt-0.5">Latihan 10 mnt · <strong>30 soal (75 mnt)</strong> · Survei Sulingjar 20 mnt</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-800 text-xs uppercase">3 Bentuk Soal Resmi</div>
+                <ul class="text-xs text-slate-600 mt-1 space-y-1 list-disc list-inside">
+                  <li><strong>PG</strong>: 1 jawaban benar dari 4 pilihan</li>
+                  <li><strong>PGK MCMA</strong>: jawaban benar lebih dari satu</li>
+                  <li><strong>PGK Kategori</strong>: Benar/Salah, Sesuai/Tidak Sesuai, atau Mendukung/Tidak Mendukung</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">
+            *Estimasi ujian TKA SD 2027: akhir April 2027 (merujuk jadwal resmi TKA SD 2026: 20–30 April 2026). Jadwal resmi 2027 diumumkan menyusul oleh Pusmendik.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filter Fase & Daftar Jadwal -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Jadwal Lengkap 16 Pertemuan (Setiap Sabtu Sore)</h2>
+            <p class="text-xs text-slate-500">Mulai Sabtu, 26 Desember 2026 s.d. Sabtu, 10 April 2027 · Waktu ideal: 15.30–17.00 WIB (90 menit)</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="phaseFilters">
+            <button type="button" data-phase="all" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-900 text-white">Semua (16)</button>
+            <button type="button" data-phase="Fondasi" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Fase 1: Fondasi</button>
+            <button type="button" data-phase="Inti" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Fase 2: Inti</button>
+            <button type="button" data-phase="Pendalaman" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Fase 3: Pendalaman</button>
+            <button type="button" data-phase="Simulasi" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Fase 4: Simulasi</button>
+          </div>
+        </div>
+
+        <div id="scheduleGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Bonus Sesi 17 -->
+        <div class="mt-5 p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-amber-800 uppercase">Bonus Pemanasan Akhir · Sabtu, 17 April 2027 (60 Menit)</div>
+            <p class="text-sm text-amber-950 mt-0.5">
+              Review ringan <strong>Catatan Salah Pribadi</strong> dari pertemuan 1–16, latihan menenangkan diri, dan tidur cukup. Hindari materi baru agar anak masuk ruang ujian dalam kondisi segar dan percaya diri.
+            </p>
+          </div>
+          <button type="button" onclick="switchTab('kunci')" class="shrink-0 px-4 py-2 rounded-lg bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 transition">
+            Lihat Materi Kunci 2027
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: MODUL BELAJAR ================= -->
+    <section id="tab-modul" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h2 class="text-base font-bold text-slate-900">Pilih Modul Pertemuan (1–16)</h2>
+          <span class="text-xs text-slate-500">Setiap modul dirancang untuk 90 menit belajar santai & terarah</span>
+        </div>
+        <div id="modulePills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="moduleContent" class="space-y-6"></div>
+    </section>
+
+    <!-- ================= TAB 3: LEMBAR PENILAIAN ================= -->
+    <section id="tab-penilaian" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Lembar Penilaian & Evaluasi Orangtua</h2>
+            <p class="text-xs text-slate-500">Pilih pertemuan untuk mengisi centang penguasaan, nilai latihan, dan catatan evaluasi anak.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="evalWeekSelect" class="px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"></select>
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold bg-slate-800 text-white hover:bg-slate-700">
+              <i data-lucide="printer" class="w-4 h-4"></i><span>Cetak</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="evalSheet" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm print-card space-y-6"></div>
+    </section>
+
+    <!-- ================= TAB 4: MATERI KUNCI 2027 ================= -->
+    <section id="tab-kunci" class="tab-panel hidden space-y-6">
+      <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 border border-amber-200">
+        <div class="flex items-start gap-3">
+          <div class="p-2.5 bg-amber-500 text-white rounded-xl shrink-0">
+            <i data-lucide="flame" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-extrabold text-amber-950">Catatan Khusus: Materi Paling Penting & Prediksi Tinggi TKA SD 2027</h2>
+            <p class="text-sm text-amber-900 mt-1 leading-relaxed">
+              Berdasarkan pemetaan <strong>Kerangka Asesmen Pusmendik (Perkaban 047/H/AN/2025)</strong> dan sebaran 30 contoh soal resmi Matematika & 24 contoh soal resmi Bahasa Indonesia, materi di bawah ini adalah area yang <strong>hampir pasti keluar</strong> sekaligus paling sering menjadi penyebab nilai gagal mencapai 100.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Matematika High-Yield -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-indigo-950 flex items-center gap-2">
+              <i data-lucide="calculator" class="w-5 h-5 text-indigo-600"></i>
+              Matematika — Prioritas Nilai 100
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">Wajib Kuasai</span>
+          </div>
+          <div class="space-y-3 text-sm" id="highYieldMat"></div>
+        </div>
+
+        <!-- Bahasa Indonesia High-Yield -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-emerald-950 flex items-center gap-2">
+              <i data-lucide="book-open" class="w-5 h-5 text-emerald-600"></i>
+              Bahasa Indonesia — Prioritas Nilai 100
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Wajib Kuasai</span>
+          </div>
+          <div class="space-y-3 text-sm" id="highYieldBI"></div>
+        </div>
+      </div>
+
+      <!-- Jebakan Klasik & Cara Menghindarinya -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-600"></i>
+          6 Jebakan Klasik Pembuat Soal TKA SD (Penggagalan Nilai 100)
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                <th class="p-3 rounded-tl-lg">Jenis Jebakan</th>
+                <th class="p-3">Contoh Nyata di Soal</th>
+                <th class="p-3 rounded-tr-lg">Aturan Wajib untuk Anak</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700 text-xs sm:text-sm">
+              <tr>
+                <td class="p-3 font-semibold text-rose-700">1. Satuan Tidak Sama</td>
+                <td class="p-3">3 kg beras + 2 × 5 hg gula + 5 × 85 g mi ditanyakan dalam gram atau kg.</td>
+                <td class="p-3"><strong>Lingkari satuan akhir</strong> yang ditanyakan sebelum menghitung. Konversi semua ke satuan itu dulu.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-rose-700">2. Waktu Istirahat di Kecepatan</td>
+                <td class="p-3">Berangkat 06.00, berhenti 15 menit beli oleh-oleh, kecepatan 80 km/jam, jarak 140 km.</td>
+                <td class="p-3">Hitung waktu tempuh murni dulu, lalu <strong>tambahkan waktu istirahat</strong> untuk mencari jam tiba.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-rose-700">3. PGK MCMA Kurang 1 Centang</td>
+                <td class="p-3">"Pilih jawaban benar lebih dari satu" — anak hanya memilih 1 padahal ada 2 benar.</td>
+                <td class="p-3">Uji <strong>setiap opsi satu per satu</strong> dengan tanda ✓ atau ✗ di kertas coret, jangan berhenti setelah nemu 1.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-rose-700">4. Sifat Bangun Datar Mirip</td>
+                <td class="p-3">Keempat sisi sama panjang & diagonal tegak lurus — belum tentu persegi jika sudutnya tidak siku-siku (belah ketupat).</td>
+                <td class="p-3">Cek syarat <strong>sudut siku-siku</strong> dan <strong>panjang diagonal</strong> setiap kali muncul soal sifat bangun.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-rose-700">5. Informasi Tersirat vs Tersurat</td>
+                <td class="p-3">Di teks fiksi, anak menjawab dari opini sendiri, bukan dari kalimat/tindakan tokoh di cerita.</td>
+                <td class="p-3">Untuk setiap jawaban BI, anak wajib bisa <strong>menunjuk kalimat bukti</strong> di dalam bacaan.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-rose-700">6. Sisa vs Jumlah yang Didapat</td>
+                <td class="p-3">Batang rotan 320 cm dipotong per 15 cm. Yang ditanya adalah <strong>sisa</strong>, bukan banyak potongan.</td>
+                <td class="p-3">Baca ulang <strong>kalimat pertanyaan terakhir</strong> 2 kali sebelum memilih opsi jawaban akhir.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Catatan Penting Hal Belum Resmi -->
+      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 text-sm text-blue-950">
+        <div class="font-bold flex items-center gap-2 mb-1">
+          <i data-lucide="info" class="w-4 h-4 text-blue-700"></i>
+          Jangan Salah Fokus Materi!
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed">
+          Sampai saat ini, mata uji resmi TKA SD hanya <strong>Bahasa Indonesia</strong> dan <strong>Matematika</strong> (IPA atau Bahasa Inggris masih berupa usulan dan belum ditetapkan). Selain itu, bangun ruang SD dibatasi pada <strong>kubus, balok, dan gabungannya</strong> (tidak perlu membuang waktu pada tabung/kerucut/limas kompleks sebelum materi inti 100% dikuasai). Fokuskan energi anak pada daftar matriks resmi Pusmendik.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: PANDUAN ORANGTUA & REKAP ================= -->
+    <section id="tab-panduan" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Pola 90 Menit Sabtu Sore</div>
+          <h3 class="font-bold text-slate-900 mb-2">Aturan Belajar Ramah Anak</h3>
+          <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+            <li><strong>0–5 mnt</strong>: Pemanasan ringan & tanya perasaan anak.</li>
+            <li><strong>5–40 mnt</strong>: Bahas konsep 1 BI + 1 Mat (pakai coretan warna/gambar).</li>
+            <li><strong>40–60 mnt</strong>: Contoh soal bersama (orangtua memandu cara berpikir).</li>
+            <li><strong>60–85 mnt</strong>: Anak mencoba latihan mandiri tanpa interupsi.</li>
+            <li><strong>85–90 mnt</strong>: Koreksi hangat, isi lembar penilaian, beri apresiasi.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold uppercase text-emerald-700 mb-1">Kebiasaan Harian 15 Menit</div>
+          <h3 class="font-bold text-slate-900 mb-2">Pendukung di Luar Sabtu</h3>
+          <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+            <li>Membaca <strong>1 cerita pendek / berita anak</strong> (150–200 kata) per hari lalu ceritakan ulang 2 kalimat inti.</li>
+            <li>Hafalkan perkalian dasar 1–10 & tabel konversi pecahan–desimal–persen lewat kuis santai saat di perjalanan.</li>
+            <li>Tidak perlu menambah les berat; 15 menit rutin lebih efektif daripada begadang menjelang ujian.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold uppercase text-amber-700 mb-1">Strategi Nilai 100</div>
+          <h3 class="font-bold text-slate-900 mb-2">Aturan "Zero Careless Error"</h3>
+          <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+            <li>Buat <strong>Buku Salah Pribadi</strong>: catat hanya soal yang salah beserta alasan salahnya (bukan hafalan, tapi kurang teliti/salah satuan/salah baca).</li>
+            <li>Targetkan <strong>PGK 100% tuntas</strong> karena 1 pernyataan terlewat sering menggugurkan nilai penuh soal tersebut.</li>
+            <li>Sisakan <strong>10 menit terakhir</strong> saat simulasi khusus untuk cek ulang satuan & centang ganda.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Rekap Nilai 16 Pertemuan -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Rekap Rapor 16 Pertemuan</h2>
+            <p class="text-xs text-slate-500">Ringkasan perkembangan anak dari Minggu 1 hingga Gladi Bersih Akhir</p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button type="button" onclick="exportData()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Ekspor Cadangan (JSON)</span>
+            </button>
+            <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Impor Data</span>
+              <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-white hover:bg-slate-700">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i><span>Cetak Rekap</span>
+            </button>
+            <button type="button" onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>Reset</span>
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                <th class="p-2.5">Mgg</th>
+                <th class="p-2.5">Tanggal Sabtu</th>
+                <th class="p-2.5">Fokus B. Indonesia</th>
+                <th class="p-2.5">Fokus Matematika</th>
+                <th class="p-2.5 text-center">Nilai BI</th>
+                <th class="p-2.5 text-center">Nilai Mat</th>
+                <th class="p-2.5 text-center">Status</th>
+                <th class="p-2.5">Catatan Orangtua</th>
+              </tr>
+            </thead>
+            <tbody id="recapTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-8 border-t no-print" style="border-color: rgba(74,37,17,0.12); background-color:#FAF5E8;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center space-y-1.5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border text-xs font-bold shadow-sm" style="border-color: rgba(216,161,59,0.55); color:#4A2511;">
+        <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold text-white" style="background: linear-gradient(135deg, #6D8634, #ED7A4A);">JI</span>
+        <span>follow <strong>@jnanainsight</strong>, karena ibu juga butuh insight</span>
+      </div>
+      <p class="text-[11px]" style="color: rgba(74,37,17,0.65);">
+        Disusun mengacu pada Kerangka Asesmen TKA SD/MI/Sederajat Pusmendik Kemendikdasmen (Perkaban Nomor 047/H/AN/2025 &amp; Kepmendikdasmen 56/2026). Data tersimpan lokal di browser perangkat ini.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== DATA 16 PERTEMUAN ====================
+    const WEEKS = [
+      {
+        id: 1,
+        date: "Sabtu, 26 Des 2026",
+        phase: "Fondasi",
+        title: "Mengenal TKA + Operasi Bilangan Cacah & Informasi Tersurat",
+        biElement: "Pemahaman Tekstual",
+        biTopic: "Informasi Tersurat (Siapa, Apa, Kapan, Di mana, Mengapa, Bagaimana)",
+        matElement: "Bilangan",
+        matTopic: "Operasi (+, −, ×, ÷) Bilangan Cacah & Soal Cerita Multi-langkah",
+        highYield: true,
+        biExplain: [
+          "TKA Bahasa Indonesia SD berfokus penuh pada keterampilan <strong>membaca</strong> (teks informasi dan teks fiksi sepanjang 150–200 kata).",
+          "<strong>Informasi tersurat</strong> artinya jawaban tertulis jelas di dalam bacaan. Anak tidak perlu menebak dari luar teks.",
+          "<strong>Jembatan Keledai 5W+1H (ADiKSiMBa):</strong> <em>Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana</em>. Setiap kali membaca soal, lingkari kata tanyanya dulu lalu cari kata kunci yang sama di paragraf."
+        ],
+        biPassageTitle: "Bacaan Latihan: Pojok Baca Kelas Enam",
+        biPassage: "Sejak awal bulan November, siswa kelas enam SD Nusantara membuat pojok baca di sudut kelas. Setiap hari Senin, Rina dan Dimas bertugas merapikan rak buku serta mencatat buku yang dipinjam teman-teman. Buku cerita rakyat dan ensiklopedia hewan menjadi koleksi yang paling sering dipinjam. Ibu Sari sebagai wali kelas berpesan agar setiap siswa membaca minimal satu buku setiap dua minggu. Berkat pojok baca tersebut, suasana istirahat di kelas enam menjadi lebih tenang dan menyenangkan.",
+        matExplain: [
+          "<strong>Aturan urutan operasi (KABATAKU):</strong> kerjakan di dalam <em>kurung</em> dulu, lalu <em>kali/bagi</em> (dari kiri ke kanan), terakhir <em>tambah/kurang</em> (dari kiri ke kanan).",
+          "<strong>Strategi soal cerita multi-langkah:</strong> jangan langsung menghitung. Tulis dulu apa yang diketahui dalam baris pendek, tentukan apakah harus ditambah, dikali, atau dibagi.",
+          "<strong>Hati-hati jebakan:</strong> bedakan 'berapa banyak dus yang dibutuhkan' (pembagian) dengan 'berapa buku yang tersisa' (sisa bagi)."
+        ],
+        matMnemonic: "TriK Anti-Salah: Tulis diketahui → Cari total barang dulu → Baru bagi sesuai isi per kotak/dus.",
+        indicators: [
+          "Mampu menemukan fakta tersurat (siapa/kapan/mengapa) dengan menunjuk kalimat bukti di teks",
+          "Menguasai perkalian dan pembagian bilangan cacah tanpa salah hitung",
+          "Menyelesaikan soal cerita 2–3 langkah dengan urutan KABATAKU yang tepat",
+          "Mampu membedakan bentuk soal PG biasa dan PGK (centang lebih dari satu)"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PG",
+            q: "Berdasarkan bacaan 'Pojok Baca Kelas Enam', siapa yang bertugas merapikan rak buku setiap hari Senin?",
+            opts: ["Ibu Sari dan Rina", "Rina dan Dimas", "Dimas dan semua siswa", "Wali kelas dan ketua kelas"],
+            ans: "B. Rina dan Dimas",
+            exp: "Pada kalimat kedua tertulis jelas: 'Setiap hari Senin, Rina dan Dimas bertugas merapikan rak buku...'"
+          },
+          {
+            subj: "BI", type: "PGK MCMA",
+            q: "Manakah pernyataan yang sesuai dengan bacaan tersebut? (Jawaban benar lebih dari satu)",
+            opts: ["Pojok baca dibuat sejak awal bulan November", "Buku yang paling sering dipinjam adalah komik olahraga", "Ibu Sari berpesan agar siswa membaca minimal satu buku tiap dua minggu"],
+            ans: "Pernyataan 1 dan 3",
+            exp: "Pernyataan 2 salah karena bacaan menyebut buku cerita rakyat dan ensiklopedia hewan, bukan komik olahraga."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Perpustakaan membagikan buku bacaan ke 3 kelas. Kelas A = 28 siswa, Kelas B = 36 siswa, Kelas C = 32 siswa. Tiap siswa mendapat 3 buku. Jika 1 dus berisi 24 buku, berapa dus yang dibutuhkan?",
+            opts: ["8 dus", "10 dus", "12 dus", "24 dus"],
+            ans: "C. 12 dus",
+            exp: "Total siswa = 28 + 36 + 32 = 96 siswa. Total buku = 96 × 3 = 288 buku. Jumlah dus = 288 ÷ 24 = 12 dus."
+          }
+        ]
+      },
+      {
+        id: 2,
+        date: "Sabtu, 2 Jan 2027",
+        phase: "Fondasi",
+        title: "Kosakata Umum-Khusus & Pecahan Senilai",
+        biElement: "Pemahaman Tekstual",
+        biTopic: "Kosakata Umum, Kosakata Khusus, & Identifikasi Objek",
+        matElement: "Bilangan",
+        matTopic: "Pecahan Senilai (Gambar & Simbol), Membandingkan & Mengurutkan Pecahan",
+        highYield: true,
+        biExplain: [
+          "<strong>Kosakata umum</strong> adalah kata yang sering dipakai sehari-hari (contoh: <em>gunting, air, makan, rumah</em>).",
+          "<strong>Kosakata khusus/teknis</strong> adalah kata yang dipakai pada bidang tertentu (contoh: <em>karnivora, herbivora, folivora, elektrolit, enamel</em>).",
+          "Pada soal TKA, anak sering diminta menebak makna kata sulit dari <strong>kalimat sebelum dan sesudahnya</strong> (petunjuk konteks)."
+        ],
+        biPassageTitle: "Petunjuk Konteks",
+        biPassage: "Dari kelompok herbivora, ada hewan yang hanya makan daun saja. Mereka disebut folivora. Panda memakan daun bambu, sedangkan koala memakan daun eukaliptus. Karena sangat bergantung pada daun, kelestarian hutan harus dijaga agar mereka tetap hidup.",
+        matExplain: [
+          "<strong>Pecahan senilai</strong> memiliki nilai yang sama walaupun angkanya berbeda. Cara mencarinya: kalikan atau bagi <em>pembilang dan penyebut</em> dengan bilangan yang sama (misal: 2/3 = 4/6 = 6/9).",
+          "<strong>Membandingkan & mengurutkan pecahan:</strong> cara termudah untuk anak SD adalah <em>menyamakan penyebut dengan KPK</em> atau mengubah semuanya ke <em>desimal</em>.",
+          "<strong>Dari gambar kue/kotak:</strong> selalu hitung dulu <em>jumlah seluruh potongan sama besar</em> sebagai penyebut, lalu bagian yang diarsir sebagai pembilang."
+        ],
+        matMnemonic: "TriK Senilai: Atas dikali berapa, bawah WAJIB dikali angka yang sama! Atas dibagi berapa, bawah WAJIB dibagi angka yang sama!",
+        indicators: [
+          "Dapat membedakan kosakata umum dan kosakata khusus dalam bacaan",
+          "Mampu menentukan arti kata baru dari kalimat sekitarnya",
+          "Menentukan pecahan senilai dari gambar maupun simbol",
+          "Mengurutkan 3–4 pecahan dari terkecil ke terbesar dengan teliti"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PG",
+            q: "Dalam kalimat 'Dari kelompok herbivora, ada hewan yang hanya makan daun saja yaitu folivora', kata yang termasuk kosakata khusus bidang sains adalah...",
+            opts: ["Kelompok", "Daun", "Folivora", "Hewan"],
+            ans: "C. Folivora",
+            exp: "Kata kelompok, daun, dan hewan adalah kata umum sehari-hari. Folivora adalah istilah ilmiah khusus hewan pemakan daun."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Sebuah loyang kue dipotong menjadi 8 bagian sama besar. Sebanyak 6 potong berwarna cokelat. Pecahan yang senilai dengan bagian kue cokelat adalah...",
+            opts: ["2/4", "3/4", "4/6", "5/8"],
+            ans: "B. 3/4",
+            exp: "6/8 disederhanakan dengan membagi pembilang dan penyebut dengan 2 → (6÷2)/(8÷2) = 3/4."
+          },
+          {
+            subj: "Mat", type: "PGK Kategori",
+            q: "Tentukan Benar atau Salah perbandingan pecahan berikut: (A) 2/3 > 1/2 | (B) 3/4 < 5/8 | (C) 2/5 = 4/10",
+            opts: ["A: Benar / Salah", "B: Benar / Salah", "C: Benar / Salah"],
+            ans: "A. Benar, B. Salah, C. Benar",
+            exp: "(A) 4/6 > 3/6 (Benar). (B) 3/4 = 6/8 > 5/8 (Salah). (C) 2/5 × 2/2 = 4/10 (Benar)."
+          }
+        ]
+      },
+      {
+        id: 3,
+        date: "Sabtu, 9 Jan 2027",
+        phase: "Fondasi",
+        title: "Menyusun Ikhtisar/Bagan & Relasi Pecahan–Desimal–Persen",
+        biElement: "Pemahaman Tekstual",
+        biTopic: "Menyusun Kembali Informasi dalam Bentuk Ikhtisar / Bagan",
+        matElement: "Bilangan",
+        matTopic: "Relasi Pecahan Sederhana, Desimal, dan Persen (serta Diskon)",
+        highYield: true,
+        biExplain: [
+          "Teks sering diubah menjadi <strong>bagan bercabang</strong> atau tabel. Induk bagan berisi <em>judul/kelompok besar</em>, cabang kedua berisi <em>jenis/pembagian</em>, dan cabang terakhir berisi <em>contoh</em>.",
+          "Periksa panah dan urutan! Jangan sampai contoh hewan pemakan tumbuhan justru berada di bawah cabang pemakan daging."
+        ],
+        biPassageTitle: "Contoh Alur Bagan",
+        biPassage: "Kelompok Hewan Berdasarkan Makanan → (1) Karnivora (contoh: singa), (2) Herbivora (contoh: sapi; cabang khusus Folivora → panda, koala), (3) Omnivora (contoh: beruang).",
+        matExplain: [
+          "Anak SD wajib hafal pasangan emas agar hitung cepat tanpa bingung: <strong>1/2 = 0,5 = 50%</strong> · <strong>1/4 = 0,25 = 25%</strong> · <strong>3/4 = 0,75 = 75%</strong> · <strong>1/5 = 0,2 = 20%</strong> · <strong>2/5 = 0,4 = 40%</strong> · <strong>3/5 = 0,6 = 60%</strong> · <strong>4/5 = 0,8 = 80%</strong>.",
+          "Untuk <strong>diskon 10%</strong>: harga bayar = harga awal − (10% × harga awal), atau langsung <strong>90% × harga awal</strong>."
+        ],
+        matMnemonic: "Hafal Cepat 'Perlima': 1/5 itu 20%, jadi tinggal kali 20% (3/5 = 60%, 4/5 = 80%). 'Perempat': tinggal kali 25%!",
+        indicators: [
+          "Mampu membaca dan melengkapi bagan/ikhtisar dari teks bacaan",
+          "Hafal pasangan pecahan dasar ke desimal dan persen",
+          "Dapat mengubah persen/desimal kembali ke pecahan sederhana",
+          "Menghitung harga setelah diskon sederhana dengan benar"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PG",
+            q: "Dalam bagan 'Alat Transportasi → Darat / Laut / Udara', posisi yang tepat untuk kata 'Kapal feri' dan 'Kereta api' adalah...",
+            opts: ["Keduanya di cabang Darat", "Kapal feri di Laut, Kereta api di Darat", "Kapal feri di Udara, Kereta api di Darat", "Keduanya di cabang utama"],
+            ans: "B. Kapal feri di Laut, Kereta api di Darat",
+            exp: "Pengelompokan bagan harus mengikuti kategori induknya secara tepat."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Dalam lomba lari 10 km: Andi menempuh 0,4 bagian; Beni 60%; Citra 3/4 bagian; Dika 5,5 km. Siapa yang menempuh 3/5 dari total jarak?",
+            opts: ["Andi", "Beni", "Citra", "Dika"],
+            ans: "B. Beni",
+            exp: "3/5 = 6/10 = 0,6 = 60%. Yang sudah menempuh 60% adalah Beni."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Harga buku komik Rp24.000. Harga buku tulis 0,75 kali harga buku komik. Jika toko memberi diskon 10%, harga buku tulis setelah diskon adalah...",
+            opts: ["Rp16.200", "Rp18.000", "Rp19.200", "Rp21.600"],
+            ans: "A. Rp16.200",
+            exp: "Buku tulis = 0,75 × 24.000 = 3/4 × 24.000 = Rp18.000. Diskon 10% = Rp1.800. Harga bayar = 18.000 − 1.800 = Rp16.200."
+          }
+        ]
+      },
+      {
+        id: 4,
+        date: "Sabtu, 16 Jan 2027",
+        phase: "Fondasi",
+        title: "Ide Pokok Paragraf & KPK–FPB Bilangan Asli",
+        biElement: "Pemahaman Inferensial",
+        biTopic: "Menyimpulkan Ide Pokok dan Gagasan Pendukung",
+        matElement: "Bilangan",
+        matTopic: "Kelipatan, Faktor, KPK, dan FPB dalam Soal Cerita",
+        highYield: true,
+        biExplain: [
+          "<strong>Ide pokok (gagasan utama)</strong> adalah inti pembahasan satu paragraf. Biasanya berada di <em>kalimat pertama</em> (deduktif) atau <em>kalimat terakhir</em> (induktif).",
+          "<strong>Gagasan pendukung</strong> adalah kalimat-kalimat penjelas yang memberi contoh, alasan, atau rincian dari ide pokok.",
+          "<strong>Tips cepat:</strong> buang contoh-contoh kecilnya. Tanyakan: 'Paragraf ini sebenarnya sedang bicara tentang apa?'"
+        ],
+        biPassageTitle: "Latihan Ide Pokok",
+        biPassage: "Agar bisa mencerna daun, tubuh hewan folivora punya cara khusus. Mereka punya usus yang panjang agar makanan bisa diproses lebih lama. Tubuh hewan folivora bekerja lebih lambat sehingga tidak terlalu banyak bergerak. Di dalam perutnya juga terdapat bakteri baik yang membantu mencerna daun.",
+        matExplain: [
+          "<strong>KPK (Kelipatan Persekutuan Terkecil)</strong> dipakai saat soal membahas <em>waktu bertemu kembali / jadwal bersama / setiap ... hari sekali</em>.",
+          "<strong>FPB (Faktor Persekutuan Terbesar)</strong> dipakai saat soal membahas <em>membagi sama banyak / jumlah paket/kantong terbanyak</em>.",
+          "Gunakan pohon faktor atau tabel petak sawah: <strong>KPK</strong> = kalikan SEMUA faktor prima (pangkat terbesar). <strong>FPB</strong> = kalikan faktor yang SAMA saja (pangkat terkecil)."
+        ],
+        matMnemonic: "Kata Kunci: 'BERSAMA / BERTEMU LAGI' → pakai KPK! 'SAMA BANYAK / PAKET TERBANYAK' → pakai FPB!",
+        indicators: [
+          "Menentukan ide pokok paragraf tanpa terkecoh kalimat contoh",
+          "Membedakan kalimat yang termasuk gagasan pendukung",
+          "Mengenali kata kunci KPK vs FPB pada soal cerita",
+          "Menghitung KPK dan FPB 2–3 bilangan asli dengan tepat"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PG",
+            q: "Apa gagasan utama pada paragraf latihan tentang hewan folivora di atas?",
+            opts: ["Jenis daun yang cocok untuk folivora", "Pembagian hewan berdasarkan makanan", "Cara khusus tubuh hewan folivora mencerna daun", "Peranan penting hutan bagi kehidupan"],
+            ans: "C. Cara khusus tubuh hewan folivora mencerna daun",
+            exp: "Kalimat 2, 3, dan 4 (usus panjang, tubuh lambat, bakteri baik) semuanya menjelaskan kalimat 1 tentang cara khusus tubuh folivora mencerna daun."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "SD Cerdas berolahraga tiap 2 minggu, SD Pelita tiap 3 minggu, dan SD Mentari tiap 4 minggu. Hari ini mereka bersamaan. Setiap berapa minggu mereka bertemu lagi?",
+            opts: ["4 minggu", "6 minggu", "12 minggu", "18 minggu"],
+            ans: "C. 12 minggu",
+            exp: "Kata kunci 'bertemu bersamaan' → cari KPK dari 2, 3, dan 4. Kelipatan 4: 4, 8, 12. 12 habis dibagi 2 dan 3 → KPK = 12 minggu."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Ibu mempunyai 24 kue lapis dan 36 kue lemper. Keduanya akan dibagikan ke dalam kotak dengan isi jenis kue sama banyak. Berapa kotak terbanyak yang bisa dibuat?",
+            opts: ["6 kotak", "8 kotak", "12 kotak", "24 kotak"],
+            ans: "C. 12 kotak",
+            exp: "Kata kunci 'sama banyak & terbanyak' → cari FPB dari 24 dan 36. 24 = 2³×3, 36 = 2²×3² → FPB = 2²×3 = 12 kotak."
+          }
+        ]
+      },
+      {
+        id: 5,
+        date: "Sabtu, 23 Jan 2027",
+        phase: "Inti",
+        title: "Teks Fiksi (Tokoh & Amanat) + Tambah-Kurang Pecahan",
+        biElement: "Pemahaman Inferensial",
+        biTopic: "Menyimpulkan Tokoh, Peristiwa, Amanat, dan Nilai-Nilai",
+        matElement: "Bilangan",
+        matTopic: "Operasi Penjumlahan & Pengurangan Bilangan Pecahan",
+        highYield: true,
+        biExplain: [
+          "<strong>Amanat</strong> adalah pesan kebaikan yang ingin disampaikan penulis lewat cerita. Amanat tidak selalu ditulis langsung — anak harus melihat <em>akibat perbuatan tokoh</em>.",
+          "<strong>Watak tokoh</strong> dibuktikan oleh dialog, tindakan, dan reaksi tokoh lain (bukan menebak dari nama tokoh)."
+        ],
+        biPassageTitle: "Kutipan Cerita: Antre, Dong!",
+        biPassage: "Tia dan Devi mengantre rapi di kasir toko buku di urutan kelima dan keenam. Tiba-tiba seorang pemuda berjalan ke antrean paling depan dengan alasan hanya membawa satu buku. Seorang ibu mengingatkan dengan lembut, lalu Tia ikut menegur karena semua orang juga ingin cepat dilayani. Mendengar keributan itu, Pak Satpam datang menenangkan keadaan dan meminta pemuda itu kembali ke urutan antrean.",
+        matExplain: [
+          "Syarat mutlak tambah & kurang pecahan: <strong>penyebut HARUS sama</strong>. Cari KPK dari kedua penyebutnya terlebih dahulu.",
+          "Jika ada <strong>pecahan campuran</strong> (misal 2 1/2 + 1 1/3), anak bisa menjumlahkan bilangan bulatnya dulu (2+1=3), lalu pecahannya (1/2+1/3=5/6), hasilnya 3 5/6.",
+          "Untuk pengurangan yang pecahannya lebih kecil (misal 3 1/4 − 1 3/4), pinjam 1 dari angka 3 menjadi 2 5/4, baru kurangi!"
+        ],
+        matMnemonic: "Pecahan Tambah/Kurang: Samakan BAWAH pakai KPK, baru olah ATAS! Jangan pernah menjumlahkan penyebut!",
+        indicators: [
+          "Membedakan peran tokoh utama, penegur, dan penyelesai masalah",
+          "Menyimpulkan amanat cerita secara tepat berdasarkan konflik",
+          "Menyamakan penyebut dengan KPK pada tambah & kurang pecahan",
+          "Menyelesaikan pengurangan pecahan campuran dengan benar"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PG",
+            q: "Berdasarkan kutipan cerita 'Antre, Dong!', siapakah tokoh yang menyelesaikan keributan?",
+            opts: ["Tia", "Devi", "Seorang ibu", "Pak Satpam"],
+            ans: "D. Pak Satpam",
+            exp: "Pada kalimat terakhir tertulis jelas bahwa Pak Satpam datang menenangkan keadaan dan meminta pemuda itu mengantre sesuai urutan."
+          },
+          {
+            subj: "BI", type: "PGK MCMA",
+            q: "Apa saja peristiwa yang dialami Tia? (Jawaban benar lebih dari satu)",
+            opts: ["Mengantre di kasir bersama Devi", "Menyerobot ke barisan paling depan", "Ikut menegur pemuda yang menyerobot antrean"],
+            ans: "Pernyataan 1 dan 3",
+            exp: "Yang menyerobot adalah seorang pemuda, bukan Tia."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Ibu membeli 2 1/2 kg tepung terigu. Sebanyak 3/4 kg digunakan untuk membuat kue. Sisa tepung terigu Ibu adalah...",
+            opts: ["1 1/4 kg", "1 1/2 kg", "1 3/4 kg", "2 1/4 kg"],
+            ans: "C. 1 3/4 kg",
+            exp: "2 1/2 = 2 2/4. Pinjam 1 → 1 6/4. Maka 1 6/4 − 3/4 = 1 3/4 kg."
+          }
+        ]
+      },
+      {
+        id: 6,
+        date: "Sabtu, 30 Jan 2027",
+        phase: "Inti",
+        title: "Perubahan Objek/Karakter & Kali-Bagi Pecahan",
+        biElement: "Pemahaman Inferensial",
+        biTopic: "Menyimpulkan Perubahan Sederhana pada Objek, Karakter, dan Latar",
+        matElement: "Bilangan",
+        matTopic: "Perkalian & Pembagian Pecahan dengan Bilangan Asli",
+        highYield: true,
+        biExplain: [
+          "Perubahan dalam cerita selalu memiliki <strong>sebab → akibat</strong>. Contoh: awalnya Kenthus sombong → akibat mengembung berlebihan sampai sakit → akhirnya menyesal dan meminta maaf.",
+          "Dalam teks prosedur/kerajinan (misal membuat magnet kulkas), perubahan objek terjadi karena <strong>tujuan fungsi</strong> (contoh: mainan dibagi dua agar bagian belakangnya rata dan bisa menempel di kulkas)."
+        ],
+        biPassageTitle: "Ringkasan Perubahan",
+        biPassage: "Awal: Kenthus merasa paling kuat dan mengabaikan nasihat kakaknya. Tengah: Kenthus mengembungkan perut secara berlebihan hingga jatuh lemas dan kesakitan. Akhir: Kenthus menunduk dan meminta maaf kepada Koko.",
+        matExplain: [
+          "<strong>Perkalian pecahan dengan bilangan asli:</strong> kalikan pembilang dengan bilangan asli, penyebut tetap (misal: 3/4 × 8 = 24/4 = 6). Lebih cepat lagi dengan <em>sistem coret</em> silang!",
+          "<strong>Pembagian pecahan dengan bilangan asli:</strong> ubah tanda bagi menjadi kali, lalu balik bilangan keduanya (contoh: 4/5 ÷ 2 = 4/5 × 1/2 = 2/5)."
+        ],
+        matMnemonic: "Rumus Bagi Pecahan 'U-B-K': Ubah (÷ jadi ×), Balik (kanannya), Kalikan lurus atas×atas, bawah×bawah!",
+        indicators: [
+          "Menjelaskan penyebab perubahan sikap tokoh di akhir cerita",
+          "Menghubungkan langkah kegiatan dengan tujuan perubahan objek",
+          "Menghitung perkalian pecahan × bilangan asli dengan sistem coret",
+          "Menghitung pembagian pecahan ÷ bilangan asli dalam soal cerita"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PG",
+            q: "Apa kejadian yang membuat Kenthus berubah dari sombong menjadi menyesal?",
+            opts: ["Ia dimarahi teman-temannya", "Ia mengembang terlalu besar hingga jatuh lemas", "Ia berlari ke tepi kolam", "Ia kalah balapan dengan anak lembu"],
+            ans: "B. Ia mengembang terlalu besar hingga jatuh lemas",
+            exp: "Perubahan sikap Kenthus langsung disebabkan oleh perutnya yang sakit dan lemas akibat terlalu memaksakan diri."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Pak Bondan membuat 7 wadah susu kedelai. Setiap wadah berisi 2 1/2 liter. Total seluruh susu kedelai Pak Bondan adalah...",
+            opts: ["14 1/2 liter", "15 liter", "17 1/2 liter", "18 liter"],
+            ans: "C. 17 1/2 liter",
+            exp: "7 × 2 1/2 = 7 × 5/2 = 35/2 = 17 1/2 liter (17,5 liter)."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Tersedia pita sepanjang 3/4 meter yang akan dipotong sama panjang untuk 3 kotak kado. Panjang pita untuk setiap kotak kado adalah...",
+            opts: ["1/4 meter", "1/3 meter", "2/4 meter", "9/4 meter"],
+            ans: "A. 1/4 meter",
+            exp: "3/4 ÷ 3 = 3/4 × 1/3 = 3/12 = 1/4 meter."
+          }
+        ]
+      },
+      {
+        id: 7,
+        date: "Sabtu, 6 Feb 2027",
+        phase: "Inti",
+        title: "Makna Ungkapan & Sifat Bangun Datar + Sudut",
+        biElement: "Pemahaman Inferensial",
+        biTopic: "Menjelaskan Makna Ungkapan yang Digunakan dalam Teks",
+        matElement: "Geometri & Pengukuran",
+        matTopic: "Bentuk Bangun Datar (Segitiga, Segiempat, Segi Banyak) & Besar Sudut",
+        highYield: true,
+        biExplain: [
+          "<strong>Ungkapan (idiom)</strong> adalah gabungan kata yang artinya <em>bukan arti sebenarnya</em> (makna kias).",
+          "Contoh sering keluar: <em>diam seribu bahasa</em> (tidak berkomentar/membisu), <em>banting tulang</em> (bekerja keras), <em>ringan tangan</em> (suka menolong), <em>buah tangan</em> (oleh-oleh), <em>kambing hitam</em> (pihak yang disalahkan)."
+        ],
+        biPassageTitle: "Contoh Kalimat",
+        biPassage: "Saat ditanya siapa yang mematahkan penggaris kelas, suasana menjadi hening. Mereka diam seribu bahasa karena bingung harus berkata apa.",
+        matExplain: [
+          "<strong>Perbedaan kritis segiempat:</strong> <em>Persegi</em> (4 sisi sama, 4 sudut siku-siku, diagonal sama panjang & tegak lurus) vs <em>Belah ketupat</em> (4 sisi sama, sudut berhadapan sama besar namun TIDAK wajib siku-siku, diagonal tegak lurus tapi panjangnya beda).",
+          "<strong>Jumlah sudut dalam bangun:</strong> Segitiga selalu <strong>180°</strong>. Segiempat selalu <strong>360°</strong>. Sudut berpelurus = <strong>180°</strong>. Sudut berpenyiku = <strong>90°</strong>."
+        ],
+        matMnemonic: "TriK Sudut: Segitiga = '1-8-0', Segiempat = '2× segitiga = 3-6-0'. Jangan tertukar Persegi dan Belah Ketupat!",
+        indicators: [
+          "Menjelaskan makna ungkapan sesuai konteks kalimat dalam teks",
+          "Membedakan sifat persegi, persegi panjang, belah ketupat, jajargenjang, dan layang-layang",
+          "Menghitung sudut yang belum diketahui pada segitiga atau segiempat",
+          "Mengenali jenis segitiga berdasarkan sisi dan sudutnya"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PG",
+            q: "Apa arti ungkapan 'diam seribu bahasa' pada kalimat 'Mereka diam seribu bahasa'?",
+            opts: ["Tidak mampu melakukan apa-apa", "Menahan diri untuk tidak berkomentar / tidak berkata apa pun", "Berbicara dalam banyak bahasa", "Tidak mengetahui masalah yang terjadi"],
+            ans: "B. Menahan diri untuk tidak berkomentar / tidak berkata apa pun",
+            exp: "Ini adalah salah satu contoh soal resmi Pusmendik. Makna tepat adalah memilih diam/tidak berkomentar."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Sifat bangun datar: (1) keempat sisinya sama panjang, (2) dua pasang sisi sejajar, (3) diagonal berpotongan tegak lurus, (4) sudut yang berhadapan sama besar. Bangun datar tersebut adalah...",
+            opts: ["Persegi panjang", "Belah ketupat", "Trapesium", "Layang-layang"],
+            ans: "B. Belah ketupat",
+            exp: "Perhatikan tidak disebut 'keempat sudutnya siku-siku'. Jadi jawaban yang paling tepat adalah belah ketupat (soal resmi Pusmendik)."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Sebuah segitiga memiliki dua sudut sebesar 50° dan 65°. Besar sudut ketiganya adalah...",
+            opts: ["55°", "65°", "70°", "75°"],
+            ans: "B. 65°",
+            exp: "Jumlah sudut segitiga = 180°. Sudut ketiga = 180° − (50° + 65°) = 180° − 115° = 65°."
+          }
+        ]
+      },
+      {
+        id: 8,
+        date: "Sabtu, 13 Feb 2027",
+        phase: "Inti",
+        title: "Relevansi Cerita & Keliling–Luas Bangun Datar",
+        biElement: "Evaluasi dan Apresiasi",
+        biTopic: "Menilai Relevansi Peristiwa dengan Kehidupan Sehari-hari",
+        matElement: "Geometri & Pengukuran",
+        matTopic: "Keliling dan Luas Segitiga, Segiempat, & Segi Banyak (Gabungan)",
+        highYield: true,
+        biExplain: [
+          "Soal <strong>Evaluasi & Apresiasi</strong> biasanya berbentuk <strong>PGK Kategori (Sesuai / Tidak Sesuai atau Mendukung / Tidak Mendukung)</strong>.",
+          "Cara menjawab: ambil <em>nilai moral utama</em> dari cerita (misal: tanggung jawab, disiplin antre, teliti), lalu cek satu per satu apakah setiap pernyataan di soal mencerminkan nilai yang sama."
+        ],
+        biPassageTitle: "Catatan Nilai",
+        biPassage: "Tokoh yang bertanggung jawab menyelesaikan tugasnya dengan teliti akan membawa dampak baik bagi tim. Perilaku relevan di sekolah misalnya: menjalankan tugas piket tepat waktu dan memeriksa jawaban sebelum dikumpulkan.",
+        matExplain: [
+          "<strong>Keliling</strong> = jumlah panjang SEMUA sisi terluar (ibarat berjalan mengelilingi pagar taman). Bagian garis di <em>dalam</em> gabungan tidak ikut dihitung!",
+          "<strong>Luas</strong> = isi bidang di dalamnya. Persegi = s×s · Persegi panjang = p×l · Segitiga = 1/2 × a × t · Trapesium = 1/2 × (a+b) × t.",
+          "Untuk bangun gabungan berbentuk huruf L: potong menjadi 2 persegi panjang kecil, cari luas masing-masing lalu jumlahkan."
+        ],
+        matMnemonic: "Bedakan 'KELILING' (pagar luar → tambah semua sisi luar) vs 'LUAS' (rumput/ubin dalam → kali alas & tinggi)!",
+        indicators: [
+          "Menilai apakah contoh perilaku sehari-hari sesuai dengan isi teks",
+          "Menghitung keliling bangun segi banyak (huruf L) tanpa salah panjang sisi",
+          "Menghitung luas segitiga dan segiempat gabungan dengan tepat",
+          "Mencari panjang/lebar jika luas atau keliling sudah diketahui"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PGK Kategori",
+            q: "Cerita menekankan pentingnya ketelitian dan tanggung jawab. Tentukan Sesuai / Tidak Sesuai: (A) Andi memeriksa kembali hitungan sebelum mengumpulkan | (B) Sinta menunda tugas agar ditiru teman | (C) Dika merapikan kembali alat praktikum usai dipakai.",
+            opts: ["A: Sesuai / Tidak Sesuai", "B: Sesuai / Tidak Sesuai", "C: Sesuai / Tidak Sesuai"],
+            ans: "A. Sesuai, B. Tidak Sesuai, C. Sesuai",
+            exp: "A mencerminkan ketelitian, C mencerminkan tanggung jawab, sedangkan B bertentangan dengan nilai cerita."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Sebuah taman berbentuk persegi panjang memiliki luas 120 m² dan lebar 8 m. Berapakah keliling taman tersebut?",
+            opts: ["23 m", "30 m", "46 m", "60 m"],
+            ans: "C. 46 m",
+            exp: "Panjang = Luas ÷ lebar = 120 ÷ 8 = 15 m. Keliling = 2 × (15 + 8) = 2 × 23 = 46 m."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Halaman berbentuk huruf L tersusun dari dua persegi panjang: ukuran 10 m × 6 m dan 4 m × 5 m yang tidak tumpang tindih. Luas seluruh halaman adalah...",
+            opts: ["60 m²", "70 m²", "80 m²", "90 m²"],
+            ans: "C. 80 m²",
+            exp: "Luas 1 = 10 × 6 = 60 m². Luas 2 = 4 × 5 = 20 m². Total luas = 60 + 20 = 80 m²."
+          }
+        ]
+      },
+      {
+        id: 9,
+        date: "Sabtu, 20 Feb 2027",
+        phase: "Inti",
+        title: "Infografis & Visualisasi Spasial Bangun Ruang",
+        biElement: "Evaluasi dan Apresiasi",
+        biTopic: "Menilai Kesesuaian Antarunsur Teks, Ilustrasi, dan Infografis",
+        matElement: "Geometri & Pengukuran",
+        matTopic: "Konstruksi Bangun Ruang & Visualisasi Spasial (Depan, Atas, Samping)",
+        highYield: true,
+        biExplain: [
+          "Infografis menggabungkan <strong>teks pendek + gambar + angka + warna penekanan</strong>.",
+          "Jika soal bertanya 'mengapa kata tertentu dicetak besar/berwarna oranye?' atau 'apa fungsi tanda panah?', jawabannya berkaitan dengan <strong>membantu pembaca memahami fokus utama atau perbandingan</strong>."
+        ],
+        biPassageTitle: "Contoh Unsur Infografis",
+        biPassage: "Judul infografis: 'BEDA Air Putih dan Air Mineral'. Kata 'BEDA' berwarna oranye tebal agar pembaca langsung menangkap pokok utama pembahasan. Tanda panah dipakai untuk menunjukkan urutan atau perbedaan kondisi.",
+        matExplain: [
+          "<strong>Bangun ruang SD resmi Pusmendik:</strong> kubus, balok, dan gabungannya. Tidak perlu menghafal bola/kerucut dulu sebelum bagian ini mantap.",
+          "<strong>Trik Tampak Depan / Atas / Samping:</strong> bayangkan anak berdiri lurus menghadap satu sisi saja. Kubus yang tertutup di belakang tidak terlihat jika lebih pendek atau sama tinggi.",
+          "<strong>Soal Dadu berlawanan:</strong> jika diketahui 'jumlah titik pada setiap dua sisi berlawanan adalah sama (misal selalu 7)', maka sisi bawah = 7 − sisi atas!"
+        ],
+        matMnemonic: "Visualisasi Kubus: Tampak ATAS = lantai dasar! Tampak DEPAN = lebar × tinggi tertinggi per kolom!",
+        indicators: [
+          "Menjelaskan fungsi elemen visual (warna, panah, ikon) pada infografis",
+          "Menggabungkan informasi teks dan gambar/tabel untuk menyimpulkan",
+          "Menentukan sisi berlawanan pada dadu atau jaring-jaring kubus",
+          "Menggambar atau memilih tampak depan, atas, dan samping susunan kubus"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PGK Kategori",
+            q: "Pada judul infografis 'BEDA Air Putih dan Air Mineral', kata 'BEDA' diberi warna oranye mencolok. Tentukan Benar / Salah: (A) Menonjolkan informasi penting | (B) Menekankan pokok utama | (C) Sekadar memenuhi halaman kosong.",
+            opts: ["A: Benar / Salah", "B: Benar / Salah", "C: Benar / Salah"],
+            ans: "A. Benar, B. Benar, C. Salah",
+            exp: "Warna kontras pada kata kunci dalam infografis bertujuan menonjolkan inti pembahasan agar mudah dipindai pembaca."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Pada sebuah dadu standar, jumlah titik pada dua sisi yang berlawanan selalu 7. Jika sisi atas menunjukkan 5 titik, banyak titik pada sisi bawah adalah...",
+            opts: ["1", "2", "3", "4"],
+            ans: "B. 2",
+            exp: "Sisi bawah = 7 − 5 = 2 titik."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Sebuah susunan kubus terdiri dari 2 kubus sejajar ke kanan di lantai dasar, dan 1 kubus tambahan di atas kubus kiri. Banyak kotak yang terlihat jika dilihat dari ATAS adalah...",
+            opts: ["1 kotak", "2 kotak", "3 kotak", "4 kotak"],
+            ans: "B. 2 kotak",
+            exp: "Saat dilihat lurus dari atas, kubus tambahan di kiri menumpuk tepat di atas kubus lantai kiri, sehingga terlihat 2 kotak mendatar."
+          }
+        ]
+      },
+      {
+        id: 10,
+        date: "Sabtu, 27 Feb 2027",
+        phase: "Pendalaman",
+        title: "Respons Emosional Teks Fiksi & Satuan Panjang–Berat",
+        biElement: "Evaluasi dan Apresiasi",
+        biTopic: "Menyimpulkan Respons Emosional terhadap Unsur Teks Fiksi",
+        matElement: "Geometri & Pengukuran",
+        matTopic: "Satuan Baku Panjang (mm–km) dan Berat (mg–kg)",
+        highYield: true,
+        biExplain: [
+          "<strong>Respons emosional</strong> adalah perasaan pembaca setelah membaca adegan atau akhir cerita (misalnya: <em>terharu, lega, bangga, sedih, kecewa</em>).",
+          "Pastikan alasan perasaannya <strong>benar-benar ada di cerita</strong>! Jebakan populer: perasaannya positif tapi alasannya mengada-ada (contoh: 'bahagia karena Kenthus berbaikan dengan anak lembu', padahal tidak ada adegan itu)."
+        ],
+        biPassageTitle: "Cek Fakta Respons Emosi",
+        biPassage: "Di akhir cerita, Kenthus meminta maaf kepada kakaknya Koko karena tidak mendengarkan nasihatnya. Jadi reaksi 'terharu karena Kenthus mau mengakui kesalahan' = BENAR. Reaksi 'bahagia karena ia mengalahkan anak lembu' = SALAH.",
+        matExplain: [
+          "<strong>Tangga Panjang:</strong> km → hm → dam → m → dm → cm → mm (turun 1 tangga ×10, naik 1 tangga ÷10).",
+          "<strong>Tangga Berat:</strong> kg → hg (ons) → dag → g → dg → cg → mg (turun 1 tangga ×10, naik 1 tangga ÷10).",
+          "<strong>Aturan Anti-Jebakan:</strong> 1 hg = 100 g (1 ons) · 1 km = 1.000 m · 1 kg = 1.000 g. Selalu konversi dulu sebelum menjumlah/mengurangi!"
+        ],
+        matMnemonic: "Jembatan Tangga Panjang: 'Kucing Hitam Dalam Mobil Desi Centil Mondar-Mandir' (km, hm, dam, m, dm, cm, mm).",
+        indicators: [
+          "Menilai apakah respons emosional sesuai dengan kejadian nyata di cerita",
+          "Hafal urutan tangga satuan panjang (km–mm) dan berat (kg–mg)",
+          "Menghitung penjumlahan campuran satuan berbeda (kg + hg + g)",
+          "Menyelesaikan soal pemotongan panjang dan menghitung sisa batang"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PGK Kategori",
+            q: "Setelah membaca akhir cerita Kenthus meminta maaf pada Koko, tentukan Benar/Salah reaksi pembaca: (A) Terharu karena Kenthus mengakui kesalahannya | (B) Antusias karena Kenthus menang melawan anak lembu.",
+            opts: ["A: Benar / Salah", "B: Benar / Salah"],
+            ans: "A. Benar, B. Salah",
+            exp: "Reaksi B tidak didukung teks karena Kenthus justru jatuh lemas dan tidak melawan anak lembu."
+          },
+          {
+            subj: "Mat", type: "PGK MCMA",
+            q: "Paket sembako berisi 3 kg beras, 2 bungkus gula masing-masing 5 hg, dan 5 bungkus mi instan masing-masing 85 g. Pilih pernyataan yang benar! (Lebih dari satu)",
+            opts: ["Total berat semua isi paket adalah 4.425 gram", "Berat seluruh mi instan lebih dari 0,5 kg", "Satu kemasan gula lebih berat dari seluruh mi instan"],
+            ans: "Pernyataan 1 dan 3",
+            exp: "Beras = 3.000 g; Gula = 2×500 g = 1.000 g; Mi = 5×85 g = 425 g. Total = 4.425 g (1 Benar). Mi 425 g < 500 g (2 Salah). 1 gula 500 g > 425 g (3 Benar)."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Ayah mempunyai batang rotan sepanjang 320 cm untuk membuat stik masing-masing 15 cm sebanyak mungkin. Sisa batang rotan yang tidak terpakai adalah...",
+            opts: ["4 cm", "5 cm", "6 cm", "7 cm"],
+            ans: "B. 5 cm",
+            exp: "320 ÷ 15 = 21 batang (21 × 15 = 315 cm). Sisa = 320 − 315 = 5 cm."
+          }
+        ]
+      },
+      {
+        id: 11,
+        date: "Sabtu, 6 Mar 2027",
+        phase: "Pendalaman",
+        title: "Teks Informasi Panjang & Satuan Volume + Kubus/Balok",
+        biElement: "Pemahaman Tekstual & Inferensial",
+        biTopic: "Membaca Cepat Teks Informasi 150–200 Kata & Teks Prosedur",
+        matElement: "Geometri & Pengukuran",
+        matTopic: "Satuan Baku Volume (ml–kl) & Volume Kubus, Balok, dan Gabungannya",
+        highYield: true,
+        biExplain: [
+          "Teks prosedur (langkah membuat sesuatu) sering diuji hubungan <strong>langkah ↔ alasan</strong>. Contoh: 'tutup lubang mainan dengan lem agar magnet bisa menempel kuat'.",
+          "Saat membaca teks panjang 150–200 kata: baca <strong>pertanyaan dulu</strong> sebelum membaca paragraf penuh supaya mata langsung fokus mencari bagian yang dibutuhkan."
+        ],
+        biPassageTitle: "Strategi 3 Langkah Teks Panjang",
+        biPassage: "1) Baca judul & subjudul. 2) Baca kalimat pertanyaan (garis bawahi kata kunci). 3) Pindai paragraf yang memuat kata kunci tersebut dan baca utuh kalimat sebelum-sesudahnya.",
+        matExplain: [
+          "<strong>Tangga Volume Liter:</strong> kl → hl → dal → l → dl → cl → ml (1 langkah ×10 atau ÷10).",
+          "<strong>Jembatan Emas Volume:</strong> 1 dm³ = <strong>1 liter</strong> · 1 cm³ = <strong>1 ml</strong> · 1 m³ = <strong>1.000 liter</strong>.",
+          "<strong>Volume kubus = s × s × s</strong>. <strong>Volume balok = p × l × t</strong>. Untuk bangun ruang gabungan, pisahkan menjadi beberapa balok/kubus lalu jumlahkan volumenya."
+        ],
+        matMnemonic: "Ingat Pasangan Sakti: 1 dm³ = 1 Liter, 1 m³ = 1.000 Liter! Ini paling sering dipakai di soal tangki air.",
+        indicators: [
+          "Menerapkan teknik baca cepat (baca soal dulu) pada teks panjang",
+          "Menjelaskan tujuan dari suatu langkah dalam teks prosedur",
+          "Mengonversi satuan volume (hl, l, ml) tanpa salah nol",
+          "Menghitung volume kubus, balok, dan gabungannya dengan tepat"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PG",
+            q: "Dalam teks prosedur membuat magnet kulkas dari mainan plastik, mengapa bagian dalam mainan yang berlubang ditutup menggunakan tanah liat atau lem sebelum ditempeli magnet?",
+            opts: ["Agar warnanya lebih mengkilap", "Agar permukaan rata sehingga magnet bisa menempel kuat", "Agar ukuran mainan menjadi lebih berat", "Agar cat semprot cepat kering"],
+            ans: "B. Agar permukaan rata sehingga magnet bisa menempel kuat",
+            exp: "Langkah menutup lubang selalu berhubungan dengan fungsi teknis menempelkan magnet."
+          },
+          {
+            subj: "Mat", type: "PGK Kategori",
+            q: "Sebuah tangki berisi 0,8 hektoliter air. Bak penampungan berkapasitas 20 liter. Tentukan Benar/Salah: (A) Isi tangki = 80 liter | (B) Bak bisa diisi penuh tepat 5 kali | (C) Jika dipakai 40 liter, sisa air tinggal setengahnya.",
+            opts: ["A: Benar / Salah", "B: Benar / Salah", "C: Benar / Salah"],
+            ans: "A. Benar, B. Salah, C. Benar",
+            exp: "0,8 hl = 0,8 × 100 = 80 liter (A Benar). 80 ÷ 20 = 4 kali bukan 5 kali (B Salah). 80 − 40 = 40 liter = setengahnya (C Benar)."
+          },
+          {
+            subj: "Mat", type: "PGK MCMA",
+            q: "Doni harus membawa kotak yang dapat menampung tepat 64 kubus satuan (rusuk 1 cm). Kotak mana yang bisa dipakai? (Jawaban benar lebih dari satu)",
+            opts: ["Kotak 8 cm × 2 cm × 4 cm", "Kotak 4 cm × 4 cm × 4 cm", "Kotak 4 cm × 3 cm × 5 cm"],
+            ans: "Pernyataan 1 dan 2",
+            exp: "8×2×4 = 64 cm³ (Benar). 4×4×4 = 64 cm³ (Benar). 4×3×5 = 60 cm³ (Salah)."
+          }
+        ]
+      },
+      {
+        id: 12,
+        date: "Sabtu, 13 Mar 2027",
+        phase: "Pendalaman",
+        title: "Evaluasi Teks Lanjut & Waktu + Laju Perubahan (Kecepatan)",
+        biElement: "Evaluasi dan Apresiasi",
+        biTopic: "Membedakan Fakta vs Opini & Evaluasi Argumen",
+        matElement: "Geometri & Pengukuran",
+        matTopic: "Hubungan Antar-Satuan Waktu & Laju Perubahan (Kecepatan)",
+        highYield: true,
+        biExplain: [
+          "<strong>Fakta</strong> dapat dibuktikan dengan angka, tanggal, atau pengamatan nyata. <strong>Opini</strong> adalah pendapat/perasaan pribadi (ciri kata: <em>menurutku, sebaiknya, lebih enak, mengerikan</em>).",
+          "Dalam soal evaluasi argumen, pisahkan mana pernyataan yang <em>didukung bukti di teks</em> dan mana yang hanya asumsi pribadi pembaca."
+        ],
+        biPassageTitle: "Contoh Pemilahan",
+        biPassage: "Fakta: 'Rani berangkat dari rumah pukul 07.25.' Opini: 'Perjalanan pagi hari terasa sangat menyenangkan dan tidak membosankan.'",
+        matExplain: [
+          "<strong>Segitiga J-K-W (Jokowi):</strong> <em>Jarak = Kecepatan × Waktu</em> · <em>Kecepatan = Jarak ÷ Waktu</em> · <em>Waktu = Jarak ÷ Kecepatan</em>.",
+          "<strong>Hitung jam-menit sistem 60:</strong> 1 jam = 60 menit (BUKAN 100!). Jika 09.45 + 20 menit → 45 + 20 = 65 menit = 1 jam 5 menit → hasilnya <strong>10.05</strong>.",
+          "<strong>Wajib cek istirahat:</strong> waktu tempuh di jalan ditambah lama istirahat = total waktu dari berangkat sampai tiba."
+        ],
+        matMnemonic: "Segitiga JKW: Tutup yang ditanya! Menit lewat 60 → kurangi 60 menit, tambahkan +1 jam!",
+        indicators: [
+          "Membedakan kalimat fakta dan opini dengan tepat",
+          "Mengubah hubungan hari, pekan, bulan, tahun dengan teliti",
+          "Menghitung penjumlahan jam & menit melewati angka 60 tanpa salah",
+          "Menyelesaikan soal kecepatan yang melibatkan waktu istirahat"
+        ],
+        questions: [
+          {
+            subj: "BI", type: "PG",
+            q: "Manakah kalimat berikut yang merupakan FAKTA?",
+            opts: ["Menyikat gigi dua kali sehari adalah cara paling menyenangkan", "Bakteri melepaskan zat asam dari sisa gula yang membuat gigi berlubang", "Sebaiknya semua anak menyukai cerita hewan", "Kue cokelat adalah makanan terenak di dunia"],
+            ans: "B. Bakteri melepaskan zat asam dari sisa gula yang membuat gigi berlubang",
+            exp: "Pilihan B dapat dibuktikan secara ilmiah, sedangkan A, C, D mengandung pendapat/selera subjektif."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Jarak Yogyakarta–Semarang 140 km. Kecepatan rata-rata mobil Pak Bayu 80 km/jam. Berangkat pukul 06.00 dan berhenti istirahat 15 menit. Pukul berapa tiba?",
+            opts: ["07.45", "08.00", "08.45", "09.00"],
+            ans: "B. 08.00",
+            exp: "Waktu tempuh = 140 ÷ 80 = 1,75 jam = 1 jam 45 menit. 06.00 + 1 jam 45 mnt = 07.45. Ditambah istirahat 15 mnt = 08.00 (soal resmi Pusmendik)."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Rani berangkat 07.25. Perjalanan 45 menit, menari 1 jam 35 menit, istirahat 20 menit. Pukul berapa Rani meninggalkan sanggar?",
+            opts: ["09.45", "10.00", "10.05", "10.25"],
+            ans: "C. 10.05",
+            exp: "Total durasi = 45 + 95 + 20 = 160 menit = 2 jam 40 menit. 07.25 + 2 jam 40 mnt = 09.65 = 10.05."
+          }
+        ]
+      },
+      {
+        id: 13,
+        date: "Sabtu, 20 Mar 2027",
+        phase: "Pendalaman",
+        title: "Drill PGK Kategori & Data (Piktogram, Diagram, Tabel) + Taksiran",
+        biElement: "Terpadu (3 Kompetensi)",
+        biTopic: "Strategi Tuntas PGK MCMA & PGK Kategori",
+        matElement: "Data & Pengukuran",
+        matTopic: "Penaksiran Ukuran & Penyajian / Interpretasi Data",
+        highYield: true,
+        biExplain: [
+          "<strong>Kunci sukses PGK:</strong> anggap setiap baris pernyataan (A, B, C) sebagai <em>3 soal terpisah yang harus dibuktikan satu per satu</em>.",
+          "Jangan cepat puas atau tergesa-gesa; banyak anak kehilangan nilai 100 bukan karena tidak bisa, tapi karena 1 baris tidak dicocokkan ulang ke teks."
+        ],
+        biPassageTitle: "Prosedur Cek 3 Baris PGK",
+        biPassage: "Baca pernyataan A → cari bukti di teks → tandai B/S. Lakukan hal sama untuk B dan C. Terakhir cek: apakah ada kata 'selalu / semua / tidak pernah / hanya' yang membuat pernyataan jadi salah?",
+        matExplain: [
+          "<strong>Piktogram (diagram gambar):</strong> WAJIB baca <em>keterangan skala</em> di bawah gambar terlebih dahulu! (Misal: 1 gambar buku = 2 buku atau setengah gambar = 1 buku).",
+          "<strong>Diagram batang & tabel frekuensi:</strong> hati-hati pada sumbu tegak yang loncat (misal kelipatan 5 atau 10). Baca selisih/jumlah total dengan penjumlahan bersusun.",
+          "<strong>Penaksiran ukuran:</strong> bulatkan angka mendekati satuan/puluhan terdekat hanya jika diminta menaksir, lalu hitung sesuai bagian pecahan lahan."
+        ],
+        matMnemonic: "Piktogram: Lihat 'KUNCI GAMBAR' di pojok dulu! Jangan langsung hitung 1 gambar = 1 barang!",
+        indicators: [
+          "Menggunakan prosedur cek bukti satu per satu pada soal PGK",
+          "Membaca keterangan skala pada piktogram dan diagram batang",
+          "Menentukan selisih, total, dan perbandingan data dari tabel frekuensi",
+          "Menaksir dan menghitung bagian ukuran (misal luas lahan cabai/tomat)"
+        ],
+        questions: [
+          {
+            subj: "Mat", type: "PG",
+            q: "Pada sebuah piktogram, 1 gambar buku mewakili 4 buku. Jika nama Rina menampilkan 2 gambar buku penuh dan 1 setengah gambar buku, berapa buku yang dibaca Rina?",
+            opts: ["6 buku", "8 buku", "10 buku", "12 buku"],
+            ans: "C. 10 buku",
+            exp: "2 gambar penuh = 2 × 4 = 8 buku. 1 setengah gambar = 1/2 × 4 = 2 buku. Total = 8 + 2 = 10 buku."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Pak Bakri memiliki lahan 3,5 hektar. Sebanyak 1/5 bagian ditanami cabai merah, sisanya ditanami tomat dan daun bawang. Luas lahan tomat dan daun bawang adalah...",
+            opts: ["0,70 hektar", "1,80 hektar", "2,40 hektar", "2,80 hektar"],
+            ans: "D. 2,80 hektar",
+            exp: "Bagian tomat + daun bawang = 1 − 1/5 = 4/5 bagian. 4/5 × 3,5 = 0,8 × 3,5 = 2,80 hektar."
+          },
+          {
+            subj: "BI", type: "PG",
+            q: "Kata jebakan yang paling sering membuat pernyataan PGK Kategori menjadi SALAH saat tidak tertulis mutlak di teks adalah...",
+            opts: ["Sebagian, terkadang", "Selalu, hanya, tidak pernah", "Misalnya, contohnya", "Dan, serta"],
+            ans: "B. Selalu, hanya, tidak pernah",
+            exp: "Kata bermakna mutlak harus dicurigai dan diperiksa kembali apakah teks benar-benar menyebut secara mutlak."
+          }
+        ]
+      },
+      {
+        id: 14,
+        date: "Sabtu, 27 Mar 2027",
+        phase: "Simulasi",
+        title: "Simulasi Mini #1 (Bilangan, Data & Teks Terpadu)",
+        biElement: "Simulasi Campuran",
+        biTopic: "Latihan Waktu Terukur — Teks Fiksi & Infografis",
+        matElement: "Simulasi Campuran",
+        matTopic: "Latihan Waktu Terukur — Bilangan Rasional & Data",
+        highYield: false,
+        biExplain: [
+          "<strong>Pembagian waktu ujian asli (75 menit untuk 30 soal):</strong> rata-rata 2 menit per soal = 60 menit selesai. Sisa <strong>15 menit terakhir</strong> wajib untuk cek ulang jawaban ragu & PGK!",
+          "Jangan diam di 1 soal sulit lebih dari 3 menit. Tandai di kertas coretan, lewati dulu, lalu kembali lagi di akhir."
+        ],
+        biPassageTitle: "Target Simulasi Mini #1",
+        biPassage: "Kerjakan tanpa bantuan orangtua. Jika anak ragu di satu pilihan, catat alasannya agar saat pembahasan kita tahu apakah kendalanya ada pada kosa kata atau ketelitian membaca.",
+        matExplain: [
+          "Gunakan kertas coretan secara <strong>rapi dan bernomor</strong> (1, 2, 3...) sehingga saat cek ulang di 15 menit terakhir, anak tidak perlu menghitung dari awal.",
+          "Fokus evaluasi minggu ini: <strong>Bilangan (pecahan, desimal, persen, KPK/FPB)</strong> dan <strong>Data (tabel/diagram)</strong>."
+        ],
+        matMnemonic: "Manajemen Waktu 60 + 15: 60 menit kerjakan semua soal, 15 menit berburu salah hitung!",
+        indicators: [
+          "Mengerjakan set simulasi mini dalam batas waktu tanpa panik",
+          "Menggunakan kertas coretan rapi dan bernomor",
+          "Mampu melewati soal sulit sementara dan kembali lagi",
+          "Mencatat minimal 1 evaluasi di 'Buku Salah Pribadi'"
+        ],
+        questions: [
+          {
+            subj: "Mat", type: "PG",
+            q: "Berapa banyak siswa kelas 6 yang menyukai IPA jika total 40 siswa dan diagram menunjukkan 35% menyukai IPA?",
+            opts: ["12 siswa", "14 siswa", "16 siswa", "18 siswa"],
+            ans: "B. 14 siswa",
+            exp: "35/100 × 40 = 1400/100 = 14 siswa."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Nilai dari 1 1/4 + 0,5 − 25% adalah...",
+            opts: ["1,00", "1,25", "1,50", "1,75"],
+            ans: "C. 1,50",
+            exp: "Ubah ke desimal semua: 1,25 + 0,50 − 0,25 = 1,50."
+          },
+          {
+            subj: "BI", type: "PG",
+            q: "Saat menghadapi 2 teks bacaan panjang berturut-turut dan waktu tinggal 20 menit, langkah paling tepat adalah...",
+            opts: ["Membaca ulang seluruh paragraf 3 kali pelan-pelan", "Membaca pertanyaan dulu lalu memindai paragraf yang memuat kata kunci", "Menebak cepat tanpa membaca teks", "Berhenti mengerjakan karena takut salah"],
+            ans: "B. Membaca pertanyaan dulu lalu memindai paragraf yang memuat kata kunci",
+            exp: "Strategi memindai berdasarkan kata kunci menghemat waktu sekaligus menjaga akurasi."
+          }
+        ]
+      },
+      {
+        id: 15,
+        date: "Sabtu, 3 Apr 2027",
+        phase: "Simulasi",
+        title: "Simulasi Mini #2 (Geometri, Pengukuran, Kecepatan & Evaluasi)",
+        biElement: "Simulasi Campuran",
+        biTopic: "Latihan Waktu Terukur — Evaluasi & Apresiasi Lanjut",
+        matElement: "Simulasi Campuran",
+        matTopic: "Latihan Waktu Terukur — Geometri, Satuan & Kecepatan",
+        highYield: false,
+        biExplain: [
+          "Hari ini fokus pada soal-soal <strong>penalaran tingkat tinggi</strong>: menilai kelogisan argumen, menghubungkan dua informasi dalam teks, serta menyimpulkan respons emosional."
+        ],
+        biPassageTitle: "Checklist Sebelum Klik Jawaban",
+        biPassage: "1) Apakah kalimat ini sesuai dengan teks, bukan perasaan pribadi saya? 2) Jika soal PGK MCMA, apakah saya sudah memeriksa SEMUA kotak centang?",
+        matExplain: [
+          "Fokus evaluasi minggu ini: <strong>konversi satuan (panjang, berat, volume, waktu), keliling/luas gabungan, volume kubus/balok, dan kecepatan</strong>.",
+          "Setelah simulasi selesai, periksa <em>Buku Salah Pribadi</em> bersama orangtua. Jika ada 2 kesalahan serupa, beri 2 soal latihan tambahan khusus topik itu."
+        ],
+        matMnemonic: "Sebelum mengunci jawaban Pengukuran: Cek lagi SATUANNYA — meter atau cm? liter atau ml? sisa atau jumlah?",
+        indicators: [
+          "Tidak melakukan kesalahan konversi satuan baku",
+          "Tuntas menyelesaikan soal keliling/luas dan volume gabungan",
+          "Teliti memisahkan waktu jalan dan waktu istirahat",
+          "Semua kesalahan sudah dicatat solusinya di Buku Salah Pribadi"
+        ],
+        questions: [
+          {
+            subj: "Mat", type: "PG",
+            q: "Sebuah bak berbentuk kubus memiliki volume 9 m³. Panjang bak diubah menjadi 2 kali semula, lebar menjadi 1/2 kali semula, tinggi tetap. Volume bak baru adalah...",
+            opts: ["4,5 m³", "9 m³", "18 m³", "22,5 m³"],
+            ans: "B. 9 m³",
+            exp: "Perubahan faktor = 2 × 1/2 × 1 = 1 kali. Jadi volume tetap 9 m³ (pola soal resmi Pusmendik)."
+          },
+          {
+            subj: "Mat", type: "PG",
+            q: "Sebuah akuarium balok berukuran panjang 60 cm, lebar 40 cm, dan tinggi 50 cm diisi air setengah penuh. Volume air tersebut dalam liter adalah...",
+            opts: ["30 liter", "60 liter", "90 liter", "120 liter"],
+            ans: "B. 60 liter",
+            exp: "Volume penuh = 60 × 40 × 50 = 120.000 cm³ = 120 liter. Setengah penuh = 120 ÷ 2 = 60 liter."
+          },
+          {
+            subj: "BI", type: "PG",
+            q: "Jika suatu soal meminta kita menilai apakah tindakan tokoh pantas ditiru di kehidupan sehari-hari, langkah berpikir yang benar adalah...",
+            opts: ["Meniru semua yang dilakukan tokoh utama", "Membandingkan akibat tindakan tokoh dengan nilai kebaikan umum dan aturan sekolah/masyarakat", "Memilih jawaban paling panjang", "Mengabaikan akhir cerita"],
+            ans: "B. Membandingkan akibat tindakan tokoh dengan nilai kebaikan umum dan aturan sekolah/masyarakat",
+            exp: "Evaluasi selalu mempertimbangkan dampak dan kesesuaian nilai dengan kehidupan nyata."
+          }
+        ]
+      },
+      {
+        id: 16,
+        date: "Sabtu, 10 Apr 2027",
+        phase: "Simulasi",
+        title: "Gladi Bersih Akhir Target 100 & Kesiapan Mental",
+        biElement: "Uji Kesiapan Akhir",
+        biTopic: "Uji Gabungan 3 Kompetensi (PG, MCMA, PGK Kategori)",
+        matElement: "Uji Kesiapan Akhir",
+        matTopic: "Uji Gabungan Bilangan, Geometri/Pengukuran & Data",
+        highYield: false,
+        biExplain: [
+          "Ini adalah sesi <strong>gladi bersih penuh</strong> untuk memantapkan rasa percaya diri anak. Evaluasi utama hari ini adalah <em>ketenangan, kerapian alur berpikir, dan ketelitian akhir</em>."
+        ],
+        biPassageTitle: "Pesan Penguatan Orangtua",
+        biPassage: "Apapun skor gladi bersih hari ini, peluk dan hargai usaha konsisten anak selama 16 Sabtu sore! Fokus koreksi akhir hanya pada 1–2 kesalahan kecil, tanpa memarahi atau menekan anak.",
+        matExplain: [
+          "Setelah selesai, beri jeda 15 menit lalu bahas soal yang salah atau ragu. Perhatikan pola nilai selama 16 minggu pada grafik di Tab Ringkasan.",
+          "Persiapkan perlengkapan ujian (alat tulis, jam tidur teratur, sarapan bergizi sebelum berangkat Hari 1 & Hari 2)."
+        ],
+        matMnemonic: "Siap 100: Tenang Membaca · Coret Rapi · Cek Satuan · Periksa Semua Centang PGK!",
+        indicators: [
+          "Skor Bahasa Indonesia mencapai target siap ujian (90–100)",
+          "Skor Matematika mencapai target siap ujian (90–100)",
+          "Selesai mengerjakan tepat waktu dan sempat cek ulang 10–15 menit",
+          "Anak merasa tenang, percaya diri, dan memahami strategi hari H"
+        ],
+        questions: [
+          {
+            subj: "Mat", type: "PG",
+            q: "Rata-rata waktu yang dianjurkan saat cek ulang jawaban di sisa 10–15 menit terakhir paling tepat diprioritaskan untuk...",
+            opts: ["Mengganti semua jawaban yang pertama kali dipilih", "Memeriksa kembali soal yang ditandai ragu, konversi satuan, dan jumlah centang pada soal PGK", "Mengerjakan ulang dari nomor 1 dengan panik", "Menutup ujian lebih cepat agar keluar duluan"],
+            ans: "B. Memeriksa kembali soal yang ditandai ragu, konversi satuan, dan jumlah centang pada soal PGK",
+            exp: "Prioritas pemeriksaan terarah mencegah kesalahan ceroboh tanpa merusak jawaban yang sudah yakin benar."
+          },
+          {
+            subj: "BI", type: "PG",
+            q: "Kalimat motivasi yang paling sehat sebelum masuk ruang ujian resmi adalah...",
+            opts: ["Awas kalau nilaimu tidak 100!", "Kerjakan pelan-pelan, baca teliti, dan lakukan yang terbaik seperti saat latihan Sabtu sore", "Semua soal pasti susah sekali", "Jangan sampai lupa satu pun"],
+            ans: "B. Kerjakan pelan-pelan, baca teliti, dan lakukan yang terbaik seperti saat latihan Sabtu sore",
+            exp: "Rasa aman dan tenang terbukti membantu daya ingat serta ketelitian membaca anak saat ujian."
+          }
+        ]
+      }
+    ];
+
+    const HIGH_YIELD_MAT = [
+      { level: "Sangat Tinggi", color: "rose", title: "Operasi Pecahan, Desimal & Persen", desc: "Muncul berulang di banyak nomor resmi Pusmendik (PG, PGK Kategori, & soal diskon/bagian buku)." },
+      { level: "Sangat Tinggi", color: "rose", title: "Konversi Satuan Baku (Panjang, Berat, Volume, Waktu)", desc: "Selalu dikemas dalam soal cerita belanja sembako, tangki air, atau memotong pita/rotan." },
+      { level: "Sangat Tinggi", color: "rose", title: "Keliling & Luas Bangun Datar + Volume Kubus/Balok", desc: "Fokus pada persegi, persegi panjang, segitiga, bangun gabungan (huruf L), dan kubus/balok." },
+      { level: "Tinggi", color: "amber", title: "Kecepatan & Jam Tiba (Termasuk Istirahat)", desc: "Rutin muncul dalam bentuk PG; sering menjebak karena melupakan waktu istirahat atau sistem 60 menit." },
+      { level: "Tinggi", color: "amber", title: "Penyajian Data (Piktogram, Diagram Batang, Tabel)", desc: "Sering muncul di soal grup akhir (PGK MCMA & PGK Kategori); wajib cek skala gambar/sumbu." },
+      { level: "Tinggi", color: "amber", title: "KPK & FPB dalam Konteks Kehidupan", desc: "Pertemuan jadwal olahraga bersama (KPK) dan pembagian paket sama banyak (FPB)." },
+      { level: "Sedang–Tinggi", color: "blue", title: "Visualisasi Spasial (Dadu & Tampak Depan/Atas/Samping)", desc: "Ciri khas soal TKA modern; mudah dikuasai jika dilatih dengan balok mainan/gambar kotak." }
+    ];
+
+    const HIGH_YIELD_BI = [
+      { level: "Sangat Tinggi", color: "rose", title: "Informasi Tersurat & Ikhtisar/Bagan", desc: "Mengambil fakta tepat dari teks 150–200 kata dan memetakan kembali ke bentuk bagan." },
+      { level: "Sangat Tinggi", color: "rose", title: "Ide Pokok, Gagasan Pendukung & Amanat", desc: "Inti dari Pemahaman Inferensial pada teks informasi maupun fiksi/fabel." },
+      { level: "Sangat Tinggi", color: "rose", title: "PGK Kategori: Relevansi & Kesesuaian Peristiwa", desc: "Menilai apakah pernyataan Sesuai/Tidak Sesuai atau Mendukung/Tidak Mendukung isi cerita." },
+      { level: "Tinggi", color: "amber", title: "Makna Ungkapan & Kosakata Khusus", desc: "Menjelaskan arti idiom (seperti 'diam seribu bahasa') dan istilah bidang ilmu/teknologi." },
+      { level: "Tinggi", color: "amber", title: "Infografis & Kesesuaian Gambar–Teks", desc: "Menilai fungsi warna judul, tanda panah, dan menyimpulkan data dari poster edukasi." },
+      { level: "Sedang–Tinggi", color: "blue", title: "Perubahan Objek/Karakter & Respons Emosional", desc: "Melihat sebab-akibat perubahan tokoh dan mencocokkan perasaan pembaca dengan akhir cerita." }
+    ];
+
+    // ==================== STATE ====================
+    const STORAGE_KEY = "tka_sd_2027_tracker_v1";
+    let state = {
+      profile: { name: "", cls: "Kelas 6 SD", time: "15.30–17.00 WIB (90 menit)" },
+      evals: {}, // keyed by week id
+      quizAnswers: {}, // keyed by week id -> { qIdx: value }
+      quizGraded: {}   // keyed by week id -> true/false
+    };
+    let activeModuleWeek = 1;
+    let activeEvalWeek = 1;
+    let activePhase = "all";
+    let chartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.profile = { ...state.profile, ...(parsed.profile || {}) };
+            state.evals = parsed.evals || {};
+            state.quizAnswers = parsed.quizAnswers || {};
+            state.quizGraded = parsed.quizGraded || {};
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function getWeekEval(id) {
+      if (!state.evals[id]) {
+        state.evals[id] = {
+          done: false,
+          date: "",
+          biPG: "", biPGMax: 5,
+          biMCMA: "", biMCMAMax: 2,
+          biKat: "", biKatMax: 3,
+          matPG: "", matPGMax: 5,
+          matMCMA: "", matMCMAMax: 2,
+          matKat: "", matKatMax: 3,
+          checks: {},
+          focus: "Baik",
+          notes: "",
+          nextAction: ""
+        };
+      }
+      return state.evals[id];
+    }
+
+    function calcScore(correct, maxCorrect) {
+      const c = Number(correct);
+      const m = Number(maxCorrect);
+      if (correct === "" || isNaN(c) || isNaN(m) || m <= 0) return null;
+      return Math.max(0, Math.min(100, Math.round((c / m) * 100)));
+    }
+
+    function getSubjScore(ev, prefix) {
+      const fields = [
+        [ev[prefix + "PG"], ev[prefix + "PGMax"]],
+        [ev[prefix + "MCMA"], ev[prefix + "MCMAMax"]],
+        [ev[prefix + "Kat"], ev[prefix + "KatMax"]]
+      ];
+      let got = 0, max = 0, anyFilled = false;
+      for (const [val, mx] of fields) {
+        if (val !== "" && val !== null && val !== undefined && !isNaN(Number(val))) {
+          got += Math.max(0, Number(val));
+          max += Math.max(0, Number(mx) || 0);
+          anyFilled = true;
+        }
+      }
+      if (!anyFilled || max === 0) return null;
+      return Math.min(100, Math.round((got / max) * 100));
+    }
+
+    function scoreCategory(score) {
+      if (score === null) return { label: "Belum dinilai", cls: "bg-slate-100 text-slate-500" };
+      if (score === 100) return { label: "Sempurna 100!", cls: "bg-emerald-100 text-emerald-800" };
+      if (score >= 85) return { label: "Baik", cls: "bg-blue-100 text-blue-800" };
+      if (score >= 65) return { label: "Memadai", cls: "bg-amber-100 text-amber-800" };
+      return { label: "Kurang (Perlu Ulang)", cls: "bg-rose-100 text-rose-800" };
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
+      });
+      if (tabName === "jadwal") { renderDashboard(); }
+      if (tabName === "modul") { renderModuleView(activeModuleWeek); }
+      if (tabName === "penilaian") { renderEvalSheet(activeEvalWeek); }
+      if (tabName === "panduan") { renderRecapTable(); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openProfileModal() {
+      document.getElementById("inputChildName").value = state.profile.name;
+      document.getElementById("inputChildClass").value = state.profile.cls;
+      document.getElementById("inputStudyTime").value = state.profile.time;
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+    function closeProfileModal() { document.getElementById("profileModal").classList.add("hidden"); }
+    function saveProfile() {
+      state.profile.name = document.getElementById("inputChildName").value.trim();
+      state.profile.cls = document.getElementById("inputChildClass").value.trim() || "Kelas 6 SD";
+      state.profile.time = document.getElementById("inputStudyTime").value.trim() || "15.30–17.00 WIB (90 menit)";
+      saveState();
+      renderHeaderProfile();
+      closeProfileModal();
+      if (!document.getElementById("tab-penilaian").classList.contains("hidden")) renderEvalSheet(activeEvalWeek);
+      showToast("Profil peserta disimpan");
+    }
+    function renderHeaderProfile() {
+      document.getElementById("headerStudentName").textContent = state.profile.name || "Belum Diisi";
+      document.getElementById("headerStudentClass").textContent = state.profile.cls || "Kelas 6 SD";
+    }
+
+    function openResetModal() { document.getElementById("resetModal").classList.remove("hidden"); }
+    function closeResetModal() { document.getElementById("resetModal").classList.add("hidden"); }
+    function confirmResetAll() {
+      state.evals = {};
+      state.quizAnswers = {};
+      state.quizGraded = {};
+      saveState();
+      closeResetModal();
+      renderDashboard();
+      renderRecapTable();
+      renderEvalSheet(activeEvalWeek);
+      showToast("Semua data penilaian direset");
+    }
+
+    // ==================== TAB 1: DASHBOARD ====================
+    function renderDashboard() {
+      let doneCount = 0;
+      const biScores = [], matScores = [];
+      WEEKS.forEach(w => {
+        const ev = state.evals[w.id];
+        if (ev) {
+          if (ev.done) doneCount++;
+          const sBI = getSubjScore(ev, "bi");
+          const sMat = getSubjScore(ev, "mat");
+          if (sBI !== null) biScores.push(sBI);
+          if (sMat !== null) matScores.push(sMat);
+        }
+      });
+
+      document.getElementById("kpiDone").textContent = doneCount;
+      document.getElementById("kpiProgressBar").style.width = Math.round((doneCount / 16) * 100) + "%";
+
+      if (biScores.length > 0) {
+        const avg = Math.round(biScores.reduce((a, b) => a + b, 0) / biScores.length);
+        document.getElementById("kpiAvgBI").textContent = avg;
+        document.getElementById("kpiCatBI").textContent = `Dari ${biScores.length} pertemuan dinilai · Target +${100 - avg}`;
+      } else {
+        document.getElementById("kpiAvgBI").textContent = "—";
+        document.getElementById("kpiCatBI").textContent = "Belum ada nilai tersimpan";
+      }
+
+      if (matScores.length > 0) {
+        const avg = Math.round(matScores.reduce((a, b) => a + b, 0) / matScores.length);
+        document.getElementById("kpiAvgMat").textContent = avg;
+        document.getElementById("kpiCatMat").textContent = `Dari ${matScores.length} pertemuan dinilai · Target +${100 - avg}`;
+      } else {
+        document.getElementById("kpiAvgMat").textContent = "—";
+        document.getElementById("kpiCatMat").textContent = "Belum ada nilai tersimpan";
+      }
+
+      // Render Schedule Grid
+      const grid = document.getElementById("scheduleGrid");
+      const filtered = activePhase === "all" ? WEEKS : WEEKS.filter(w => w.phase === activePhase);
+      grid.innerHTML = filtered.map(w => {
+        const ev = state.evals[w.id] || {};
+        const isDone = !!ev.done;
+        const sBI = getSubjScore(ev, "bi");
+        const sMat = getSubjScore(ev, "mat");
+        const phaseColors = {
+          Fondasi: "bg-sky-100 text-sky-800",
+          Inti: "bg-indigo-100 text-indigo-800",
+          Pendalaman: "bg-amber-100 text-amber-800",
+          Simulasi: "bg-emerald-100 text-emerald-800"
+        };
+        return `
+          <div class="rounded-xl border ${isDone ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-white'} p-4 flex flex-col justify-between gap-3 hover:shadow-sm transition">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-blue-900 text-white">Mgg ${w.id}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${phaseColors[w.phase] || 'bg-slate-100'}">${w.phase}</span>
+                  ${w.highYield ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-rose-100 text-rose-700">Prioritas Tinggi</span>' : ''}
+                </div>
+                <button type="button" onclick="toggleDone(${w.id})" class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-lg border ${isDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'}">
+                  <i data-lucide="${isDone ? 'check' : 'circle'}" class="w-3.5 h-3.5"></i>
+                  <span>${isDone ? 'Selesai' : 'Tandai'}</span>
+                </button>
+              </div>
+              <div class="text-xs font-medium text-slate-500 mt-1.5">${w.date} · 15.30–17.00 WIB</div>
+              <h3 class="text-sm font-bold text-slate-900 mt-1 leading-snug">${w.title}</h3>
+              <div class="mt-2 space-y-1 text-xs text-slate-600">
+                <div><span class="font-semibold text-emerald-800">BI:</span> ${w.biTopic}</div>
+                <div><span class="font-semibold text-indigo-800">Mat:</span> ${w.matTopic}</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-semibold">BI: ${sBI !== null ? sBI : '—'}</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-semibold">Mat: ${sMat !== null ? sMat : '—'}</span>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="goToModule(${w.id})" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-800 hover:bg-blue-100">Modul</button>
+                <button type="button" onclick="goToEval(${w.id})" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200">Nilai</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      renderChart();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleDone(id) {
+      const ev = getWeekEval(id);
+      ev.done = !ev.done;
+      if (ev.done && !ev.date) ev.date = new Date().toISOString().slice(0, 10);
+      saveState();
+      renderDashboard();
+      showToast(ev.done ? `Pertemuan ${id} ditandai selesai` : `Pertemuan ${id} dibuka kembali`);
+    }
+
+    function goToModule(id) {
+      activeModuleWeek = id;
+      switchTab("modul");
+    }
+    function goToEval(id) {
+      activeEvalWeek = id;
+      document.getElementById("evalWeekSelect").value = String(id);
+      switchTab("penilaian");
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById("scoreChart");
+      if (!ctx || !window.Chart) return;
+      const labels = WEEKS.map(w => "M" + w.id);
+      const biData = WEEKS.map(w => state.evals[w.id] ? getSubjScore(state.evals[w.id], "bi") : null);
+      const matData = WEEKS.map(w => state.evals[w.id] ? getSubjScore(state.evals[w.id], "mat") : null);
+      const targetData = WEEKS.map(() => 100);
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Bahasa Indonesia",
+              data: biData,
+              borderColor: "#6D8634",
+              backgroundColor: "rgba(109,134,52,0.14)",
+              tension: 0.3,
+              spanGaps: true,
+              borderWidth: 2.5,
+              pointRadius: 4
+            },
+            {
+              label: "Matematika",
+              data: matData,
+              borderColor: "#ED7A4A",
+              backgroundColor: "rgba(237,122,74,0.14)",
+              tension: 0.3,
+              spanGaps: true,
+              borderWidth: 2.5,
+              pointRadius: 4
+            },
+            {
+              label: "Target 100",
+              data: targetData,
+              borderColor: "#D8A13B",
+              borderDash: [6, 5],
+              borderWidth: 1.5,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { min: 0, max: 105, ticks: { stepSize: 20 } }
+          },
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // ==================== TAB 2: MODUL BELAJAR ====================
+    function renderModulePills() {
+      const container = document.getElementById("modulePills");
+      container.innerHTML = WEEKS.map(w => `
+        <button type="button" onclick="selectModuleWeek(${w.id})" class="week-pill ${w.id === activeModuleWeek ? 'active' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'} px-3 py-1.5 rounded-lg text-xs font-bold border transition">
+          Mgg ${w.id}
+        </button>
+      `).join("");
+    }
+
+    function selectModuleWeek(id) {
+      activeModuleWeek = id;
+      renderModuleView(id);
+    }
+
+    function renderModuleView(id) {
+      renderModulePills();
+      const w = WEEKS.find(x => x.id === id) || WEEKS[0];
+      const container = document.getElementById("moduleContent");
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5 print-card">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-900 text-white">Pertemuan ${w.id} dari 16</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${w.date} · 15.30–17.00 WIB</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Fase: ${w.phase}</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${w.title}</h2>
+            </div>
+            <div class="flex gap-2 no-print shrink-0">
+              <button type="button" onclick="goToEval(${w.id})" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800">
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Isi Nilai Mgg ${w.id}</span>
+              </button>
+              <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-white hover:bg-slate-700">
+                <i data-lucide="printer" class="w-4 h-4"></i><span>Cetak</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Alur 90 Menit -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="font-bold text-slate-800">5 mnt</div><div class="text-slate-500">Pemanasan</div></div>
+            <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200"><div class="font-bold text-blue-900">35 mnt</div><div class="text-blue-700">Konsep Inti</div></div>
+            <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200"><div class="font-bold text-indigo-900">20 mnt</div><div class="text-indigo-700">Bahas Contoh</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900">25 mnt</div><div class="text-emerald-700">Latihan Mandiri</div></div>
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 col-span-2 sm:col-span-1"><div class="font-bold text-amber-900">5 mnt</div><div class="text-amber-700">Nilai & Apresiasi</div></div>
+          </div>
+
+          <!-- Dua Kolom Materi: BI & Mat -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- BI -->
+            <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wide text-emerald-800">Bahasa Indonesia · ${w.biElement}</span>
+                <i data-lucide="book-open" class="w-4 h-4 text-emerald-600"></i>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">${w.biTopic}</h3>
+              <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc list-inside">
+                ${w.biExplain.map(item => `<li>${item}</li>`).join("")}
+              </ul>
+              <div class="p-3.5 rounded-xl bg-white border border-emerald-200 text-sm">
+                <div class="text-xs font-bold text-emerald-800 uppercase mb-1">${w.biPassageTitle}</div>
+                <p class="text-slate-700 leading-relaxed text-xs sm:text-sm">${w.biPassage}</p>
+              </div>
+            </div>
+
+            <!-- Mat -->
+            <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wide text-indigo-800">Matematika · ${w.matElement}</span>
+                <i data-lucide="calculator" class="w-4 h-4 text-indigo-600"></i>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">${w.matTopic}</h3>
+              <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc list-inside">
+                ${w.matExplain.map(item => `<li>${item}</li>`).join("")}
+              </ul>
+              <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 font-medium">
+                <span class="font-bold">Jembatan Keledai / Trik Cepat:</span> ${w.matMnemonic}
+              </div>
+            </div>
+          </div>
+
+          <!-- Latihan Soal Interaktif (Nilai Otomatis & Auto-Rekap) -->
+          <div class="space-y-4 pt-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="pen-tool" class="w-4 h-4 text-blue-700"></i>
+                  Latihan Soal Interaktif (Otomatis Hitung & Rekap)
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">Anak tinggal klik jawaban langsung di bawah ini. Saat selesai, nilai langsung dihitung &amp; masuk ke Lembar Penilaian serta Grafik Rekap.</p>
+              </div>
+              ${state.quizGraded[w.id] ? `<span class="self-start sm:self-center inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>Sudah Dinilai Otomatis</span>` : ''}
+            </div>
+
+            ${renderQuizResultBanner(w)}
+
+            <div class="space-y-3">
+              ${w.questions.map((q, idx) => renderInteractiveQuestion(w.id, q, idx)).join("")}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-blue-50 border border-blue-200 no-print">
+              <div class="text-xs text-blue-950">
+                <span class="font-bold">Sudah selesai menjawab semua?</span> Klik tombol di kanan untuk mengoreksi otomatis &amp; menyimpan nilai ke Rekap Rapor.
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="resetWeekQuiz(${w.id})" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>Ulangi Latihan</span>
+                </button>
+                <button type="button" onclick="gradeWeekQuiz(${w.id})" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm transition">
+                  <i data-lucide="check-check" class="w-4 h-4"></i><span>Selesai &amp; Hitung Nilai Otomatis</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigasi Sebelum / Berikutnya -->
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100 no-print">
+            <button type="button" ${w.id === 1 ? 'disabled' : ''} onclick="selectModuleWeek(${w.id - 1})" class="px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 ${w.id === 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-50'}">
+              ← Pertemuan Sebelumnya
+            </button>
+            <button type="button" ${w.id === 16 ? 'disabled' : ''} onclick="selectModuleWeek(${w.id + 1})" class="px-4 py-2 rounded-lg text-xs font-semibold bg-blue-900 text-white ${w.id === 16 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-blue-800'}">
+              Pertemuan Berikutnya →
+            </button>
+          </div>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleAnswer(wId, qIdx) {
+      const el = document.getElementById(`ans-${wId}-${qIdx}`);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    // ==================== QUIZ OTOMATIS & AUTO-REKAP ====================
+    function parseExpectedAnswer(q) {
+      if (q.type === "PG") {
+        const letter = q.ans.trim().charAt(0).toUpperCase();
+        return ["A", "B", "C", "D"].indexOf(letter);
+      }
+      if (q.type === "PGK MCMA") {
+        const nums = (q.ans.match(/\d+/g) || []).map(n => Number(n) - 1);
+        return nums.sort((a, b) => a - b);
+      }
+      if (q.type === "PGK Kategori") {
+        // Format: "A. Benar, B. Salah, C. Benar" or "A. Sesuai, B. Tidak Sesuai"
+        const parts = q.ans.split(",").map(p => p.trim());
+        const map = {};
+        parts.forEach((part, i) => {
+          const m = part.match(/^[A-Z]\.\s*(.+)$/i);
+          map[i] = m ? m[1].trim() : part;
+        });
+        return map;
+      }
+      return null;
+    }
+
+    function getKategoriLabels(q) {
+      const first = (q.opts[0] || "").toLowerCase();
+      if (first.includes("tidak sesuai") || first.includes("sesuai")) {
+        return ["Sesuai", "Tidak Sesuai"];
+      }
+      return ["Benar", "Salah"];
+    }
+
+    function getQuizAnsStore(wId) {
+      if (!state.quizAnswers[wId]) state.quizAnswers[wId] = {};
+      return state.quizAnswers[wId];
+    }
+
+    function isQuestionCorrect(q, userVal) {
+      const expected = parseExpectedAnswer(q);
+      if (q.type === "PG") {
+        return userVal !== undefined && userVal !== null && Number(userVal) === expected;
+      }
+      if (q.type === "PGK MCMA") {
+        if (!Array.isArray(userVal) || userVal.length !== expected.length) return false;
+        const sorted = [...userVal].map(Number).sort((a, b) => a - b);
+        return sorted.every((v, i) => v === expected[i]);
+      }
+      if (q.type === "PGK Kategori") {
+        if (!userVal || typeof userVal !== "object") return false;
+        const keys = Object.keys(expected);
+        return keys.every(k => String(userVal[k] || "").toLowerCase() === String(expected[k]).toLowerCase());
+      }
+      return false;
+    }
+
+    function selectPG(wId, qIdx, optIdx) {
+      const store = getQuizAnsStore(wId);
+      store[qIdx] = optIdx;
+      saveState();
+      renderModuleView(wId);
+    }
+
+    function toggleMCMA(wId, qIdx, optIdx) {
+      const store = getQuizAnsStore(wId);
+      const cur = Array.isArray(store[qIdx]) ? [...store[qIdx]] : [];
+      const pos = cur.indexOf(optIdx);
+      if (pos >= 0) cur.splice(pos, 1);
+      else cur.push(optIdx);
+      store[qIdx] = cur;
+      saveState();
+      renderModuleView(wId);
+    }
+
+    function selectKategori(wId, qIdx, rowIdx, val) {
+      const store = getQuizAnsStore(wId);
+      const cur = (store[qIdx] && typeof store[qIdx] === "object") ? { ...store[qIdx] } : {};
+      cur[rowIdx] = val;
+      store[qIdx] = cur;
+      saveState();
+      renderModuleView(wId);
+    }
+
+    function renderInteractiveQuestion(wId, q, idx) {
+      const store = state.quizAnswers[wId] || {};
+      const userVal = store[idx];
+      const graded = !!state.quizGraded[wId];
+      const correct = graded ? isQuestionCorrect(q, userVal) : null;
+      const letters = ["A", "B", "C", "D"];
+
+      let cardBorder = "border-slate-200 bg-slate-50";
+      if (graded) {
+        cardBorder = correct ? "border-emerald-300 bg-emerald-50/40" : "border-rose-300 bg-rose-50/40";
+      }
+
+      let statusBadge = "";
+      if (graded) {
+        statusBadge = correct
+          ? `<span class="ml-auto inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ Benar</span>`
+          : `<span class="ml-auto inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">✗ Belum Tepat</span>`;
+      }
+
+      let inputHtml = "";
+      if (q.type === "PG") {
+        inputHtml = `<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">` +
+          q.opts.map((o, oi) => {
+            const selected = userVal !== undefined && Number(userVal) === oi;
+            let cls = "border-slate-300 bg-white text-slate-800 hover:bg-blue-50 hover:border-blue-300";
+            if (selected) cls = "border-blue-700 bg-blue-100 text-blue-950 font-semibold ring-1 ring-blue-700";
+            if (graded) {
+              const expIdx = parseExpectedAnswer(q);
+              if (oi === expIdx) cls = "border-emerald-600 bg-emerald-100 text-emerald-950 font-semibold";
+              else if (selected && oi !== expIdx) cls = "border-rose-500 bg-rose-100 text-rose-900 font-semibold";
+            }
+            return `
+              <button type="button" onclick="selectPG(${wId}, ${idx}, ${oi})" class="text-left flex items-start gap-2.5 px-3 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">
+                <span class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${selected ? 'bg-blue-800 text-white' : 'bg-slate-100 text-slate-700'}">${letters[oi]}</span>
+                <span class="leading-snug pt-0.5">${o}</span>
+              </button>`;
+          }).join("") +
+        `</div>`;
+      } else if (q.type === "PGK MCMA") {
+        const cur = Array.isArray(userVal) ? userVal : [];
+        const expArr = parseExpectedAnswer(q);
+        inputHtml = `<div class="mt-2.5 text-[11px] font-semibold text-amber-800">Pilih semua jawaban yang benar (boleh lebih dari 1):</div><div class="mt-1.5 space-y-2">` +
+          q.opts.map((o, oi) => {
+            const checked = cur.includes(oi);
+            let cls = checked ? "border-blue-600 bg-blue-50" : "border-slate-300 bg-white hover:bg-slate-50";
+            if (graded) {
+              if (expArr.includes(oi)) cls = "border-emerald-500 bg-emerald-50";
+              else if (checked && !expArr.includes(oi)) cls = "border-rose-500 bg-rose-50";
+            }
+            return `
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer text-xs sm:text-sm transition ${cls}">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMCMA(${wId}, ${idx}, ${oi})" class="mt-0.5 w-4 h-4 accent-blue-800 shrink-0" />
+                <span>${o}</span>
+              </label>`;
+          }).join("") +
+        `</div>`;
+      } else if (q.type === "PGK Kategori") {
+        const curObj = (userVal && typeof userVal === "object") ? userVal : {};
+        const labels = getKategoriLabels(q);
+        const expMap = parseExpectedAnswer(q);
+        inputHtml = `<div class="mt-2.5 space-y-2">` +
+          q.opts.map((o, oi) => {
+            const chosen = curObj[oi] || "";
+            const rowText = o.replace(/:\s*(Benar\s*\/\s*Salah|Sesuai\s*\/\s*Tidak Sesuai)$/i, "");
+            return `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
+                <span class="text-xs sm:text-sm font-medium text-slate-800">${rowText}</span>
+                <div class="flex gap-1.5 shrink-0">
+                  ${labels.map(lbl => {
+                    const isPicked = chosen === lbl;
+                    let bCls = isPicked ? "bg-blue-800 text-white border-blue-800" : "bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100";
+                    if (graded) {
+                      const isRight = expMap[oi] && expMap[oi].toLowerCase() === lbl.toLowerCase();
+                      if (isRight) bCls = "bg-emerald-600 text-white border-emerald-600";
+                      else if (isPicked && !isRight) bCls = "bg-rose-600 text-white border-rose-600";
+                    }
+                    return `<button type="button" onclick="selectKategori(${wId}, ${idx}, ${oi}, '${lbl}')" class="px-3 py-1 rounded-lg border text-xs font-bold transition ${bCls}">${lbl}</button>`;
+                  }).join("")}
+                </div>
+              </div>`;
+          }).join("") +
+        `</div>`;
+      }
+
+      return `
+        <div class="rounded-xl border ${cardBorder} p-4 transition">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded ${q.subj === 'BI' ? 'bg-emerald-100 text-emerald-800' : 'bg-indigo-100 text-indigo-800'}">${q.subj === 'BI' ? 'Bahasa Indonesia' : 'Matematika'}</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-700">${q.type}</span>
+            <span class="text-xs font-semibold text-slate-500">Soal ${idx + 1}</span>
+            ${statusBadge}
+          </div>
+          <p class="text-sm font-medium text-slate-900 leading-relaxed">${q.q}</p>
+          ${inputHtml}
+          <div class="mt-3">
+            <button type="button" onclick="toggleAnswer(${wId}, ${idx})" class="no-print inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>${graded ? 'Sembunyikan / Tampilkan Pembahasan' : 'Intip Kunci & Pembahasan'}</span>
+            </button>
+            <div id="ans-${wId}-${idx}" class="${graded ? '' : 'hidden'} mt-2 p-3 rounded-lg bg-white border border-blue-200 text-xs sm:text-sm">
+              <div class="font-bold text-emerald-700">Kunci Jawaban: ${q.ans}</div>
+              <p class="text-slate-700 mt-1"><strong>Pembahasan:</strong> ${q.exp}</p>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function computeWeekQuizStats(w) {
+      const store = state.quizAnswers[w.id] || {};
+      const stats = {
+        biPG: 0, biPGMax: 0, biMCMA: 0, biMCMAMax: 0, biKat: 0, biKatMax: 0,
+        matPG: 0, matPGMax: 0, matMCMA: 0, matMCMAMax: 0, matKat: 0, matKatMax: 0,
+        totalCorrect: 0, totalMax: w.questions.length
+      };
+      w.questions.forEach((q, idx) => {
+        const prefix = q.subj === "BI" ? "bi" : "mat";
+        const suffix = q.type === "PG" ? "PG" : (q.type === "PGK MCMA" ? "MCMA" : "Kat");
+        stats[prefix + suffix + "Max"] += 1;
+        if (isQuestionCorrect(q, store[idx])) {
+          stats[prefix + suffix] += 1;
+          stats.totalCorrect += 1;
+        }
+      });
+      return stats;
+    }
+
+    function renderQuizResultBanner(w) {
+      if (!state.quizGraded[w.id]) return "";
+      const st = computeWeekQuizStats(w);
+      const biMax = st.biPGMax + st.biMCMAMax + st.biKatMax;
+      const biGot = st.biPG + st.biMCMA + st.biKat;
+      const biScore = biMax > 0 ? Math.round((biGot / biMax) * 100) : null;
+
+      const matMax = st.matPGMax + st.matMCMAMax + st.matKatMax;
+      const matGot = st.matPG + st.matMCMA + st.matKat;
+      const matScore = matMax > 0 ? Math.round((matGot / matMax) * 100) : null;
+
+      return `
+        <div class="rounded-2xl border border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wide text-emerald-800">Hasil Penilaian Otomatis (Sudah Masuk Rekap Rapor)</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">Benar ${st.totalCorrect} dari ${st.totalMax} soal latihan</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${biScore !== null ? `<div class="px-3.5 py-2 rounded-xl bg-white border border-emerald-200 text-center"><div class="text-[11px] font-semibold text-emerald-700">B. Indonesia</div><div class="text-lg font-extrabold text-emerald-800">${biScore}</div></div>` : ''}
+            ${matScore !== null ? `<div class="px-3.5 py-2 rounded-xl bg-white border border-indigo-200 text-center"><div class="text-[11px] font-semibold text-indigo-700">Matematika</div><div class="text-lg font-extrabold text-indigo-800">${matScore}</div></div>` : ''}
+            <button type="button" onclick="goToEval(${w.id})" class="px-3.5 py-2 rounded-xl bg-blue-900 text-white text-xs font-bold hover:bg-blue-800 transition self-center">Lihat di Lembar Penilaian →</button>
+          </div>
+        </div>`;
+    }
+
+    function gradeWeekQuiz(wId) {
+      const w = WEEKS.find(x => x.id === wId);
+      if (!w) return;
+      state.quizGraded[wId] = true;
+
+      const st = computeWeekQuizStats(w);
+      const ev = getWeekEval(wId);
+      ev.biPG = st.biPGMax > 0 ? st.biPG : "";
+      ev.biPGMax = st.biPGMax;
+      ev.biMCMA = st.biMCMAMax > 0 ? st.biMCMA : "";
+      ev.biMCMAMax = st.biMCMAMax;
+      ev.biKat = st.biKatMax > 0 ? st.biKat : "";
+      ev.biKatMax = st.biKatMax;
+
+      ev.matPG = st.matPGMax > 0 ? st.matPG : "";
+      ev.matPGMax = st.matPGMax;
+      ev.matMCMA = st.matMCMAMax > 0 ? st.matMCMA : "";
+      ev.matMCMAMax = st.matMCMAMax;
+      ev.matKat = st.matKatMax > 0 ? st.matKat : "";
+      ev.matKatMax = st.matKatMax;
+
+      ev.done = true;
+      if (!ev.date) ev.date = new Date().toISOString().slice(0, 10);
+
+      saveState();
+      renderModuleView(wId);
+      renderDashboard();
+      renderRecapTable();
+      showToast(`Nilai otomatis Mgg ${wId} dihitung & masuk ke Rekap Rapor!`);
+    }
+
+    function resetWeekQuiz(wId) {
+      state.quizAnswers[wId] = {};
+      state.quizGraded[wId] = false;
+      saveState();
+      renderModuleView(wId);
+      showToast(`Latihan Mgg ${wId} siap dikerjakan ulang`);
+    }
+
+    // ==================== TAB 3: LEMBAR PENILAIAN ====================
+    function populateEvalSelect() {
+      const sel = document.getElementById("evalWeekSelect");
+      sel.innerHTML = WEEKS.map(w => `<option value="${w.id}">Pertemuan ${w.id} (${w.date})</option>`).join("");
+      sel.value = String(activeEvalWeek);
+      sel.addEventListener("change", () => {
+        activeEvalWeek = Number(sel.value);
+        renderEvalSheet(activeEvalWeek);
+      });
+    }
+
+    function renderEvalSheet(id) {
+      const w = WEEKS.find(x => x.id === id) || WEEKS[0];
+      const ev = getWeekEval(id);
+      const sBI = getSubjScore(ev, "bi");
+      const sMat = getSubjScore(ev, "mat");
+      const cBI = scoreCategory(sBI);
+      const cMat = scoreCategory(sMat);
+
+      const container = document.getElementById("evalSheet");
+      container.innerHTML = `
+        <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wide text-blue-800">Lembar Penilaian & Monitoring Orangtua</div>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Pertemuan ${w.id}: ${w.title}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Jadwal Rencana: ${w.date} · Peserta: <strong>${state.profile.name || '................................'}</strong> (${state.profile.cls})</p>
+          </div>
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border ${ev.done ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-slate-50 border-slate-300 text-slate-700'} cursor-pointer text-xs font-bold shrink-0">
+            <input type="checkbox" id="evDone" ${ev.done ? 'checked' : ''} class="w-4 h-4 accent-emerald-600" />
+            <span>Sesi Pertemuan Selesai</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Pelaksanaan Aktual</label>
+            <input id="evDate" type="date" value="${ev.date || ''}" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Fokus & Sikap Belajar Anak</label>
+            <select id="evFocus" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+              <option value="Sangat Baik" ${ev.focus === 'Sangat Baik' ? 'selected' : ''}>Sangat Baik (Antusias & teliti)</option>
+              <option value="Baik" ${ev.focus === 'Baik' ? 'selected' : ''}>Baik (Fokus, sesekali perlu diingatkan)</option>
+              <option value="Cukup" ${ev.focus === 'Cukup' ? 'selected' : ''}>Cukup (Cepat lelah / perlu istirahat pendek)</option>
+              <option value="Perlu Pendampingan" ${ev.focus === 'Perlu Pendampingan' ? 'selected' : ''}>Perlu Pendampingan Ekstra</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Checklist Indikator -->
+        <div>
+          <h4 class="text-sm font-bold text-slate-900 mb-2">1. Checklist Penguasaan Indikator Materi</h4>
+          <div class="space-y-2">
+            ${w.indicators.map((ind, idx) => `
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" data-ind="${idx}" ${ev.checks && ev.checks[idx] ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-blue-800 shrink-0" />
+                <span class="text-xs sm:text-sm text-slate-700">${ind}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- Input Skor -->
+        <div>
+          <h4 class="text-sm font-bold text-slate-900 mb-2">2. Rekap Skor Latihan Mandiri (Otomatis Nilai 0–100)</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- BI -->
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-emerald-950">Bahasa Indonesia</span>
+                <span id="badgeBI" class="text-xs font-bold px-2.5 py-0.5 rounded-full ${cBI.cls}">${sBI !== null ? sBI + ' · ' + cBI.label : cBI.label}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-xs">
+                <div class="font-semibold text-slate-600">Tipe Soal</div>
+                <div class="font-semibold text-slate-600 text-center">Benar</div>
+                <div class="font-semibold text-slate-600 text-center">Jml Soal</div>
+                <div class="self-center">Pilihan Ganda</div>
+                <input type="number" min="0" id="biPG" value="${ev.biPG}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+                <input type="number" min="0" id="biPGMax" value="${ev.biPGMax}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+                <div class="self-center">PGK MCMA</div>
+                <input type="number" min="0" id="biMCMA" value="${ev.biMCMA}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+                <input type="number" min="0" id="biMCMAMax" value="${ev.biMCMAMax}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+                <div class="self-center">PGK Kategori</div>
+                <input type="number" min="0" id="biKat" value="${ev.biKat}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+                <input type="number" min="0" id="biKatMax" value="${ev.biKatMax}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+              </div>
+              <div class="text-xs text-emerald-900 pt-1 border-t border-emerald-200 flex justify-between">
+                <span>Jarak ke Target 100:</span>
+                <strong id="gapBI">${sBI !== null ? (100 - sBI) + ' poin' : '—'}</strong>
+              </div>
+            </div>
+
+            <!-- Mat -->
+            <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-indigo-950">Matematika</span>
+                <span id="badgeMat" class="text-xs font-bold px-2.5 py-0.5 rounded-full ${cMat.cls}">${sMat !== null ? sMat + ' · ' + cMat.label : cMat.label}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-xs">
+                <div class="font-semibold text-slate-600">Tipe Soal</div>
+                <div class="font-semibold text-slate-600 text-center">Benar</div>
+                <div class="font-semibold text-slate-600 text-center">Jml Soal</div>
+                <div class="self-center">Pilihan Ganda</div>
+                <input type="number" min="0" id="matPG" value="${ev.matPG}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+                <input type="number" min="0" id="matPGMax" value="${ev.matPGMax}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+                <div class="self-center">PGK MCMA</div>
+                <input type="number" min="0" id="matMCMA" value="${ev.matMCMA}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+                <input type="number" min="0" id="matMCMAMax" value="${ev.matMCMAMax}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+                <div class="self-center">PGK Kategori</div>
+                <input type="number" min="0" id="matKat" value="${ev.matKat}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+                <input type="number" min="0" id="matKatMax" value="${ev.matKatMax}" class="score-inp px-2 py-1 border border-slate-300 rounded text-center bg-white" />
+              </div>
+              <div class="text-xs text-indigo-900 pt-1 border-t border-indigo-200 flex justify-between">
+                <span>Jarak ke Target 100:</span>
+                <strong id="gapMat">${sMat !== null ? (100 - sMat) + ' poin' : '—'}</strong>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5">*Untuk soal PGK, hitung benar hanya jika seluruh pernyataan/centang pada soal itu benar (latihan disiplin menuju 100).</p>
+        </div>
+
+        <!-- Catatan Orangtua -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">3. Kesalahan yang Sering Terjadi / Hal yang Masih Bingung</label>
+            <textarea id="evNotes" rows="3" placeholder="Contoh: Masih sering lupa ubah kg ke gram pada soal cerita..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">${ev.notes || ''}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">4. Tindak Lanjut Pekan Depan / Apresiasi Orangtua</label>
+            <textarea id="evNext" rows="3" placeholder="Contoh: Latihan 2 soal konversi berat di hari Rabu; beri stiker bintang untuk semangatnya!" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">${ev.nextAction || ''}</textarea>
+          </div>
+        </div>
+
+        <!-- Footer Aksi -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 no-print">
+          <div class="flex gap-2">
+            <button type="button" ${id === 1 ? 'disabled' : ''} onclick="goToEval(${id - 1})" class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 ${id === 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-50'}">← Sebelumnya</button>
+            <button type="button" ${id === 16 ? 'disabled' : ''} onclick="goToEval(${id + 1})" class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 ${id === 16 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-50'}">Berikutnya →</button>
+          </div>
+          <button type="button" onclick="saveCurrentEval(${id})" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-900 text-white hover:bg-blue-800 shadow-sm">
+            <i data-lucide="save" class="w-4 h-4"></i><span>Simpan Lembar Penilaian</span>
+          </button>
+        </div>
+
+        <div class="hidden print:grid grid-cols-2 gap-8 pt-6 text-xs text-slate-700">
+          <div class="border-t border-slate-400 pt-2 text-center">Tanda Tangan Orangtua / Pendamping</div>
+          <div class="border-t border-slate-400 pt-2 text-center">Tanda Tangan Anak</div>
+        </div>
+      `;
+
+      // Attach live preview listeners
+      container.querySelectorAll(".score-inp").forEach(inp => {
+        inp.addEventListener("input", () => updateEvalPreview(id));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function readEvalForm(id) {
+      const ev = getWeekEval(id);
+      ev.done = document.getElementById("evDone").checked;
+      ev.date = document.getElementById("evDate").value;
+      ev.focus = document.getElementById("evFocus").value;
+      ev.biPG = document.getElementById("biPG").value;
+      ev.biPGMax = document.getElementById("biPGMax").value;
+      ev.biMCMA = document.getElementById("biMCMA").value;
+      ev.biMCMAMax = document.getElementById("biMCMAMax").value;
+      ev.biKat = document.getElementById("biKat").value;
+      ev.biKatMax = document.getElementById("biKatMax").value;
+      ev.matPG = document.getElementById("matPG").value;
+      ev.matPGMax = document.getElementById("matPGMax").value;
+      ev.matMCMA = document.getElementById("matMCMA").value;
+      ev.matMCMAMax = document.getElementById("matMCMAMax").value;
+      ev.matKat = document.getElementById("matKat").value;
+      ev.matKatMax = document.getElementById("matKatMax").value;
+      ev.notes = document.getElementById("evNotes").value;
+      ev.nextAction = document.getElementById("evNext").value;
+      ev.checks = {};
+      document.querySelectorAll('#evalSheet input[data-ind]').forEach(cb => {
+        ev.checks[cb.dataset.ind] = cb.checked;
+      });
+      return ev;
+    }
+
+    function updateEvalPreview(id) {
+      const tmp = {
+        biPG: document.getElementById("biPG").value, biPGMax: document.getElementById("biPGMax").value,
+        biMCMA: document.getElementById("biMCMA").value, biMCMAMax: document.getElementById("biMCMAMax").value,
+        biKat: document.getElementById("biKat").value, biKatMax: document.getElementById("biKatMax").value,
+        matPG: document.getElementById("matPG").value, matPGMax: document.getElementById("matPGMax").value,
+        matMCMA: document.getElementById("matMCMA").value, matMCMAMax: document.getElementById("matMCMAMax").value,
+        matKat: document.getElementById("matKat").value, matKatMax: document.getElementById("matKatMax").value
+      };
+      const sBI = getSubjScore(tmp, "bi");
+      const sMat = getSubjScore(tmp, "mat");
+      const cBI = scoreCategory(sBI);
+      const cMat = scoreCategory(sMat);
+      const bBI = document.getElementById("badgeBI");
+      bBI.className = "text-xs font-bold px-2.5 py-0.5 rounded-full " + cBI.cls;
+      bBI.textContent = sBI !== null ? `${sBI} · ${cBI.label}` : cBI.label;
+      document.getElementById("gapBI").textContent = sBI !== null ? `${100 - sBI} poin` : "—";
+
+      const bMat = document.getElementById("badgeMat");
+      bMat.className = "text-xs font-bold px-2.5 py-0.5 rounded-full " + cMat.cls;
+      bMat.textContent = sMat !== null ? `${sMat} · ${cMat.label}` : cMat.label;
+      document.getElementById("gapMat").textContent = sMat !== null ? `${100 - sMat} poin` : "—";
+    }
+
+    function saveCurrentEval(id) {
+      readEvalForm(id);
+      saveState();
+      renderDashboard();
+      renderRecapTable();
+      showToast(`Nilai & catatan Pertemuan ${id} berhasil disimpan`);
+    }
+
+    // ==================== TAB 4: MATERI KUNCI ====================
+    function renderHighYield() {
+      const badgeCls = {
+        rose: "bg-rose-100 text-rose-700",
+        amber: "bg-amber-100 text-amber-800",
+        blue: "bg-blue-100 text-blue-800"
+      };
+      document.getElementById("highYieldMat").innerHTML = HIGH_YIELD_MAT.map(item => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-slate-900">${item.title}</span>
+            <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeCls[item.color]}">${item.level}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join("");
+      document.getElementById("highYieldBI").innerHTML = HIGH_YIELD_BI.map(item => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-slate-900">${item.title}</span>
+            <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeCls[item.color]}">${item.level}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    // ==================== TAB 5: REKAP & EXPORT ====================
+    function renderRecapTable() {
+      const tbody = document.getElementById("recapTableBody");
+      tbody.innerHTML = WEEKS.map(w => {
+        const ev = state.evals[w.id] || {};
+        const sBI = getSubjScore(ev, "bi");
+        const sMat = getSubjScore(ev, "mat");
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-bold text-blue-900">M${w.id}</td>
+            <td class="p-2.5 whitespace-nowrap text-slate-600">${w.date.replace("Sabtu, ", "")}</td>
+            <td class="p-2.5 text-slate-700">${w.biTopic}</td>
+            <td class="p-2.5 text-slate-700">${w.matTopic}</td>
+            <td class="p-2.5 text-center font-bold ${sBI === 100 ? 'text-emerald-700' : 'text-slate-800'}">${sBI !== null ? sBI : '—'}</td>
+            <td class="p-2.5 text-center font-bold ${sMat === 100 ? 'text-emerald-700' : 'text-slate-800'}">${sMat !== null ? sMat : '—'}</td>
+            <td class="p-2.5 text-center">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${ev.done ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">${ev.done ? 'Selesai' : 'Belum'}</span>
+            </td>
+            <td class="p-2.5 text-slate-600 text-xs">${ev.notes ? ev.notes : '—'}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rekap-tka-sd-2027.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Data cadangan berhasil diunduh");
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.evals) {
+            state = parsed;
+            saveState();
+            renderHeaderProfile();
+            renderDashboard();
+            renderRecapTable();
+            renderEvalSheet(activeEvalWeek);
+            showToast("Data berhasil diimpor");
+          }
+        } catch (err) {
+          showToast("Format file JSON tidak valid");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+
+    // ==================== GERBANG KODE AKSES ====================
+    const ACCESS_CODE = "@jnanainsight";
+    const ACCESS_STORAGE_KEY = "tka_sd_2027_unlocked_v1";
+
+    function checkAccessGate() {
+      let unlocked = false;
+      try { unlocked = localStorage.getItem(ACCESS_STORAGE_KEY) === "yes"; } catch (e) {}
+      const gate = document.getElementById("accessGate");
+      if (!gate) return;
+      if (unlocked) {
+        gate.classList.add("hidden");
+      } else {
+        gate.classList.remove("hidden");
+      }
+    }
+
+    function toggleGatePassword() {
+      const inp = document.getElementById("gatePasswordInput");
+      const icon = document.getElementById("gateEyeIcon");
+      if (!inp) return;
+      const isPwd = inp.type === "password";
+      inp.type = isPwd ? "text" : "password";
+      if (icon) {
+        icon.setAttribute("data-lucide", isPwd ? "eye-off" : "eye");
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function unlockApp() {
+      const inp = document.getElementById("gatePasswordInput");
+      const err = document.getElementById("gateError");
+      const val = (inp ? inp.value : "").trim();
+      if (val === ACCESS_CODE) {
+        try { localStorage.setItem(ACCESS_STORAGE_KEY, "yes"); } catch (e) {}
+        if (err) err.classList.add("hidden");
+        document.getElementById("accessGate").classList.add("hidden");
+        if (inp) inp.value = "";
+        showToast("Selamat datang! Akses modul TKA SD 2027 terbuka.");
+      } else {
+        if (err) err.classList.remove("hidden");
+        if (inp) inp.focus();
+      }
+    }
+
+    function lockApp() {
+      try { localStorage.removeItem(ACCESS_STORAGE_KEY); } catch (e) {}
+      checkAccessGate();
+      showToast("Halaman dikunci kembali.");
+    }
+
+    // ==================== INIT ====================
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      checkAccessGate();
+      const gateInp = document.getElementById("gatePasswordInput");
+      if (gateInp) {
+        gateInp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") unlockApp();
+        });
+      }
+      renderHeaderProfile();
+      populateEvalSelect();
+      renderHighYield();
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll(".phase-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activePhase = btn.dataset.phase;
+          document.querySelectorAll(".phase-btn").forEach(b => {
+            const active = b.dataset.phase === activePhase;
+            b.className = "phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold " + (active ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200");
+          });
+          renderDashboard();
+        });
+      });
+
+      renderDashboard();
+      renderModuleView(1);
+      renderEvalSheet(1);
+      renderRecapTable();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
