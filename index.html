@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236D8634'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='Arial' font-weight='700' fill='white'%3EJI%3C/text%3E%3C/svg%3E" />
   <title>Persiapan TKA SD 2027 — @jnanainsight (Belajar Rutin, Pede Hadapi TKA)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -775,19 +776,34 @@
     let activeEvalWeek = 1;
     let chartInstance = null;
 
+    function normalizeState(parsed) {
+      const normalized = {
+        profile: { name: "", cls: "Kelas 6 SD", time: "15.30–17.00 WIB (90 menit)" },
+        evals: {},
+        quizAnswers: {},
+        quizGraded: {}
+      };
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return normalized;
+
+      const profile = parsed.profile && typeof parsed.profile === "object" ? parsed.profile : {};
+      normalized.profile = {
+        name: typeof profile.name === "string" ? profile.name : "",
+        cls: typeof profile.cls === "string" && profile.cls.trim() ? profile.cls : "Kelas 6 SD",
+        time: typeof profile.time === "string" && profile.time.trim() ? profile.time : "15.30–17.00 WIB (90 menit)"
+      };
+      ["evals", "quizAnswers", "quizGraded"].forEach(k => {
+        if (parsed[k] && typeof parsed[k] === "object" && !Array.isArray(parsed[k])) normalized[k] = parsed[k];
+      });
+      return normalized;
+    }
+
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          state = Object.assign({
-            profile: { name: "", cls: "Kelas 6 SD", time: "15.30–17.00 WIB (90 menit)" },
-            evals: {},
-            quizAnswers: {},
-            quizGraded: {}
-          }, parsed);
-        }
-      } catch (e) {}
+        if (saved) state = normalizeState(JSON.parse(saved));
+      } catch (e) {
+        state = normalizeState(null);
+      }
     }
 
     function saveState() {
@@ -1534,8 +1550,16 @@
     function resetWeekQuiz(wId) {
       state.quizAnswers[wId] = {};
       state.quizGraded[wId] = false;
+      if (state.evals[wId]) {
+        const ev = state.evals[wId];
+        ["biPG","biMCMA","biKat","matPG","matMCMA","matKat"].forEach(k => ev[k] = "");
+        ["biPGMax","biMCMAMax","biKatMax","matPGMax","matMCMAMax","matKatMax"].forEach(k => ev[k] = 1);
+        ev.done = false;
+      }
       saveState();
       renderModuleView(wId);
+      renderDashboard();
+      renderRecapTable();
       showToast(`Latihan Pertemuan ${wId} siap dikerjakan ulang`);
     }
 
@@ -1842,11 +1866,8 @@
       reader.onload = e => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (parsed && parsed.evals) {
-            state = Object.assign({
-              profile: { name: "", cls: "Kelas 6 SD", time: "15.30–17.00 WIB (90 menit)" },
-              evals: {}, quizAnswers: {}, quizGraded: {}
-            }, parsed);
+          if (parsed && parsed.evals && typeof parsed.evals === "object" && !Array.isArray(parsed.evals)) {
+            state = normalizeState(parsed);
             saveState();
             renderHeaderProfile();
             renderDashboard();
